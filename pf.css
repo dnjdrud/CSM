@@ -106,3 +106,14 @@ h2.mid{font-size:24px;letter-spacing:-.02em;margin:0 0 14px}
  #pdBody{padding:26px 20px 22px}
  .lead{font-size:16px}
 }
+.mono{font-size:96px;font-weight:800;color:var(--blue);letter-spacing:-.04em}
+.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.feat-img{position:relative;display:block;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.12),0 0 0 1px var(--line);background:#fff}
+.feat-img img{width:100%;display:block;transition:transform .4s}
+.feat-img:hover img{transform:scale(1.02)}
+.feat-img span{position:absolute;right:14px;bottom:14px;background:var(--blue);color:#fff;font-weight:650;font-size:14px;padding:8px 14px;border-radius:18px;text-decoration:none}
+h2.mid2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}
+h2.mid2 small{font-size:13px;vertical-align:middle;background:var(--blue);color:#fff;border-radius:12px;padding:3px 9px;margin-left:4px}
+.feat p{color:#333}.tagline{display:flex;flex-wrap:wrap;gap:6px}.tagline .tag{background:#fff;box-shadow:0 0 0 1px var(--line)}
+button.cta{border:0;font:inherit;font-weight:650;cursor:pointer}
+@media (max-width:900px){.feat{grid-template-columns:1fr;gap:22px}.mono{font-size:64px}}

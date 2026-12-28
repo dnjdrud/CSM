@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
+const set = (id, h) => { const e = document.getElementById(id); if (e) e.innerHTML = h; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
@@ -29,7 +30,7 @@ const CAREER = [
  {co:'넛지헬스케어', when:'2024.05 ~ 2024.10', role:'경영지원팀 · 총무', items:[
   '특허·상표권 취득·관리','사옥·사업장과 법인 유·무형 자산 관리']}
 ];
-$('#timeline').innerHTML = CAREER.map(c => `<li class="${c.now ? 'now' : ''}"><h3>${esc(c.co)}<span class="when">${esc(c.when)}</span></h3><p class="role">${esc(c.role)}</p>${li(c.items.map(esc))}</li>`).join('');
+set('timeline', CAREER.map(c => `<li class="${c.now ? 'now' : ''}"><h3>${esc(c.co)}<span class="when">${esc(c.when)}</span></h3><p class="role">${esc(c.role)}</p>${li(c.items.map(esc))}</li>`).join(''));
 
 /* ---------- Focus ---------- */
 const FOCUS = [
@@ -38,7 +39,7 @@ const FOCUS = [
  ['Web Automation','Next.js, React, TypeScript, Prisma, 크롤링, 승인·알림','VIEWCS, 고객센터'],
  ['Infrastructure','Docker, Linux, 프록시·HTTPS, DB 전환, 운영 장애 대응','VIEWCS, AI Officer'],
  ['IT Security','접근권한, 감사로그, 보안평가 증빙과 개선과제','SEMES 대응']];
-$('#focusGrid').innerHTML = FOCUS.map(f => `<div><b>${f[0]}</b><p>${f[1]}</p><small>${f[2]}</small></div>`).join('');
+set('focusGrid', FOCUS.map(f => `<div><b>${f[0]}</b><p>${f[1]}</p><small>${f[2]}</small></div>`).join(''));
 const DEC = [
  ['조회 성능 개선','구매마감 특정 Summary 조회를 SQL 날짜 조건과 DB 단계 필터링으로 32.5초에서 1.3초로 개선'],
  ['AI/규칙 분리','금액 계산과 업무 규칙은 Rule Engine, 설명 및 초안 생성은 LLM으로 역할 구분'],
@@ -49,7 +50,7 @@ const DEC = [
  ['AI 품질 검증','직원 관점 80문항(7개 영역 + 업무 시나리오 4개)을 운영 서버에서 별도 프로세스로 자동 실행·LLM 채점(메일·상신·결재 저장 차단). 원인은 실제 데이터로 먼저 증명하고 고친 뒤 3가지 표현으로 재확인 → 문항별 최종 결과 80/80 통과'],
  ['UI/UX','사용자 앱·어드민을 Apple 스타일(한 가지 파랑, Pretendard, 다크 모드, 바텀시트·토스트)로 재설계, 시안을 먼저 보여 주고 승인된 것만 반영'],
  ['IT 통제','고객사 보안평가 항목의 담당 부서·개선사항·증빙 책임 정리']];
-$('#decisions').innerHTML = DEC.map(d => `<div><b>${d[0]}</b><p>${d[1]}</p></div>`).join('');
+set('decisions', DEC.map(d => `<div><b>${d[0]}</b><p>${d[1]}</p></div>`).join(''));
 
 /* ---------- Projects ---------- */
 const ST = {'운영·개선 중':'', '운영 중':'', '개발·검증 중':'y', '완료':'g'};
@@ -126,7 +127,7 @@ const P = [
 const card = (p, i) => `<button type="button" class="pcard" data-p="${i}"><span class="ico">${p.ico}</span><b>${esc(p.name)}</b><p>${esc(p.short)}</p>
  <span class="meta">${p.st ? `<span class="tag st ${ST[p.st] || ''}">${esc(p.st)}</span>` : ''}${p.kind ? `<span class="tag">${esc(p.kind)}</span>` : ''}${p.when ? `<span class="tag">${esc(p.when)}</span>` : ''}</span>
  <span class="more">자세히 보기 →</span></button>`;
-['featured', 'additional', 'semi'].forEach(g => { $('#' + g).innerHTML = P.map((p, i) => p.g === g ? card(p, i) : '').join(''); });
+['featured', 'additional', 'semi'].forEach(g => set(g, P.map((p, i) => p.g === g ? card(p, i) : '').join('')));
 
 const dlg = $('#pd');
 const open = i => {
@@ -138,7 +139,7 @@ const open = i => {
    ${p.sec.map(s => `<h4>${s[0]}</h4>${li(s[1])}`).join('')}
    ${p.tech ? `<h4>기술 환경</h4><p>${p.tech.map(t => `<span class="tag" style="background:#f5f5f7">${esc(t)}</span>`).join(' ')}</p>` : ''}
    ${p.note ? `<div class="gray">${esc(p.note)}</div>` : ''}
-   ${p.demo ? `<a class="cta go" href="#demo" data-close-pd>데모로 직접 해 보기</a>` : ''}`;
+   ${p.demo ? `<a class="cta go" href="demo.html">데모로 직접 해 보기</a>` : ''}`;
   dlg.showModal(); dlg.scrollTop = 0;
 };
 document.addEventListener('click', e => {
@@ -146,7 +147,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close-pd]')) dlg.close();
   const z = e.target.closest('[data-zoom]'); if (z) { $('#zoomImg').src = z.src; $('#zoomImg').alt = z.alt; $('#zoom').showModal(); }
 });
-[dlg, $('#zoom')].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+[dlg, $('#zoom')].filter(Boolean).forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 /* ---------- Skills ---------- */
 const SK = [
@@ -168,5 +169,5 @@ const SK = [
   ['검증·테스트','Postman'],
   ['배포·운영','Docker Compose, Nginx, PostgreSQL 튜닝, Prometheus, cAdvisor, Grafana, 이미지 기반 배포·롤백, SMTP, AWS · CI/CD 경험',1]]]
 ];
-$('#skillGrid').innerHTML = SK.map(([h, a]) => `<div><h3>${h}</h3>${a.map((x, i) => `<details ${i < 2 ? 'open' : ''}><summary class="${x[2] ? 'hl' : ''}">${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div>`).join('');
+set('skillGrid', SK.map(([h, a]) => `<div><h3>${h}</h3>${a.map((x, i) => `<details ${i < 2 ? 'open' : ''}><summary class="${x[2] ? 'hl' : ''}">${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div>`).join(''));
 })();
