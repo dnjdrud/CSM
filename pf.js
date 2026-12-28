@@ -1,11 +1,29 @@
 (() => {
 'use strict';
+const S = {
+ menu:'<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+ home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ brief:'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+ star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+ folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ code:'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+ user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ play:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 6 4-6 4Z"/>',
+ git:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+ mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ right:'<path d="m9 18 6-6-6-6"/>'
+};
+const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${S[k] || ''}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
 const set = (id, h) => { const e = document.getElementById(id); if (e) e.innerHTML = h; };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+document.querySelectorAll('[data-ic]').forEach(e => { const c = e.className; e.outerHTML = ic(e.dataset.ic).replace('class="i"', `class="i ${c}"`); });
 
-/* ---------- 경력 ---------- */
 const CAREER = [
  {co:'에이테크솔루션', when:'2026.07 ~ 현재', role:'AI 서비스 개발 · IT 운영 (정보전략 · 정규직)', now:1, items:[
   'AI Officer 전사 Generative AI 플랫폼 재설계·고도화 리드 (약 554명, AI 서비스 7개 · FastAPI + LangGraph ReAct Agent · Milvus RAG)',
@@ -30,16 +48,12 @@ const CAREER = [
  {co:'넛지헬스케어', when:'2024.05 ~ 2024.10', role:'경영지원팀 · 총무', items:[
   '특허·상표권 취득·관리','사옥·사업장과 법인 유·무형 자산 관리']}
 ];
-set('timeline', CAREER.map(c => `<li class="${c.now ? 'now' : ''}"><h3>${esc(c.co)}<span class="when">${esc(c.when)}</span></h3><p class="role">${esc(c.role)}</p>${li(c.items.map(esc))}</li>`).join(''));
-
-/* ---------- Focus ---------- */
 const FOCUS = [
  ['AI Backend · LLM','Python, FastAPI, Agent 흐름, Rule Engine, LLM 응답 검증','구매 AI Agent, AI Officer'],
  ['ERP · Data','MSSQL/PostgreSQL, ERP 조회와 데이터 표준화, API','구매·재무 AI Agent'],
  ['Web Automation','Next.js, React, TypeScript, Prisma, 크롤링, 승인·알림','VIEWCS, 고객센터'],
  ['Infrastructure','Docker, Linux, 프록시·HTTPS, DB 전환, 운영 장애 대응','VIEWCS, AI Officer'],
- ['IT Security','접근권한, 감사로그, 보안평가 증빙과 개선과제','SEMES 대응']];
-set('focusGrid', FOCUS.map(f => `<div><b>${f[0]}</b><p>${f[1]}</p><small>${f[2]}</small></div>`).join(''));
+ ['IT Security','접근권한, 감사로그, 보안평가 증빙과 개선과제','고객사 보안평가 대응']];
 const DEC = [
  ['조회 성능 개선','구매마감 특정 Summary 조회를 SQL 날짜 조건과 DB 단계 필터링으로 32.5초에서 1.3초로 개선'],
  ['AI/규칙 분리','금액 계산과 업무 규칙은 Rule Engine, 설명 및 초안 생성은 LLM으로 역할 구분'],
@@ -50,10 +64,6 @@ const DEC = [
  ['AI 품질 검증','직원 관점 80문항(7개 영역 + 업무 시나리오 4개)을 운영 서버에서 별도 프로세스로 자동 실행·LLM 채점(메일·상신·결재 저장 차단). 원인은 실제 데이터로 먼저 증명하고 고친 뒤 3가지 표현으로 재확인 → 문항별 최종 결과 80/80 통과'],
  ['UI/UX','사용자 앱·어드민을 Apple 스타일(한 가지 파랑, Pretendard, 다크 모드, 바텀시트·토스트)로 재설계, 시안을 먼저 보여 주고 승인된 것만 반영'],
  ['IT 통제','고객사 보안평가 항목의 담당 부서·개선사항·증빙 책임 정리']];
-set('decisions', DEC.map(d => `<div><b>${d[0]}</b><p>${d[1]}</p></div>`).join(''));
-
-/* ---------- Projects ---------- */
-const ST = {'운영·개선 중':'', '운영 중':'', '개발·검증 중':'y', '완료':'g'};
 const P = [
  {g:'featured', ico:'🧠', name:'AI Officer 전사 Generative AI 플랫폼 재설계·고도화', kind:'Enterprise AI', when:'2026.07 ~', st:'운영·개선 중',
   short:'약 550명이 쓰는 전사 AI 플랫폼의 보안·권한·비용·사용성 한계를 재설계 (리드)',
@@ -63,11 +73,11 @@ const P = [
    ['담당 범위',['FastAPI + LangGraph Tool-calling Agent, Milvus 하이브리드 검색 RAG(VLM 문서 파싱·문맥 청킹), Celery·Redis 문서 수집 파이프라인 기반 구조 재설계','부서별·개인별 권한 부여 기능과 권한 비상속 구조 설계, 보안·접근 통제 강화','그룹웨어 브릿지 기반 SSO 로그인, 2차 인증 로그인 개발','Excel·PPT·Word 파일 생성, 원본 형식을 보존한 문서 번역 기능 개발','토큰 사용량 수집·사용 제한, AI 모델 변경·추론 강도 설정 기능 개발','사용자 앱·어드민 Apple 스타일 재설계, 설치형 앱(PWA)·웹 푸시, 비서 캐릭터 직접 디자인','LLM 설계: 쓰기(메일·결재)는 확인 카드 후에만 실행, 실패를 완료라고 하면 응답 재생성, 사람별 대화 기억, store=False','AI 품질 평가: 직원 관점 80문항 자동 실행·LLM 채점, 3가지 표현으로 재확인 → 문항별 최종 결과 80/80 통과','나만의 AI 비서: 메일·결재·일정을 말로 맡기면 Agent가 조회하고 결재 문서 작성 (바로 상신·메일 발송·휴대폰 승인/반려는 개발 완료, 테스트 전)']]],
   kpi:[['~550명','사용자'],['7개','AI 서비스'],['80/80','품질 평가'],['91→48%','디스크']]},
  {g:'featured', ico:'🤖', name:'천안사업장 구매마감 AI Agent 개발', kind:'AI Agent', when:'2026.08 ~ 2026.10', st:'운영 중',
-  short:'ERP 구매마감 데이터 검증과 반복 조회 개선 · UNIERP MSSQL·Rule Engine·LLM 분리',
+  short:'ERP 구매마감 데이터 검증과 반복 조회 개선 · ERP(MSSQL)·Rule Engine·LLM 분리',
   tech:['Python','FastAPI','MSSQL','PostgreSQL','OpenAI API','SQLAlchemy'],
-  call:'UNIERP 실데이터와 결정론적 Rule Engine을 LLM Agent에 연결한 구매마감 업무자동화 프로젝트',
+  call:'ERP 실데이터와 결정론적 Rule Engine을 LLM Agent에 연결한 구매마감 업무자동화 프로젝트',
   sec:[['해결하려는 업무 문제',['ERP 입고자료 취합부터 업체별 통보, 회신 검증, 세금계산서 대사, 예외처리, 승인과 보고까지 수작업으로 이어지는 구매마감 절차를 하나의 업무 시스템으로 연결']],
-   ['담당 범위',['UNIERP MSSQL의 입고·반품·거래처·품목·발주 데이터를 read-only로 연동','구매 데이터 표준화와 업체별 마감 Workflow 설계','ERP 자료·업체 회신 Excel·세금계산서 대사 및 예외 탐지 로직 구현','Decimal 기반 Rule Engine과 LLM의 책임 분리','업무 Intent 분류와 VendorFacts·MonthFacts 데이터 Gateway 구현','OpenAI API 기반 예외 원인 설명, 다음 작업 안내, 이메일·보고문구 초안 생성','업체명·업체코드·금액·사업자번호 마스킹','LLM 응답 검증 및 실패 시 Rule 기반 fallback 적용','낙관적 동시성 제어, RBAC, 감사로그, 파일 보안 및 자동화 테스트 구축']],
+   ['담당 범위',['ERP(MSSQL)의 입고·반품·거래처·품목·발주 데이터를 read-only로 연동','구매 데이터 표준화와 업체별 마감 Workflow 설계','ERP 자료·업체 회신 Excel·세금계산서 대사 및 예외 탐지 로직 구현','Decimal 기반 Rule Engine과 LLM의 책임 분리','업무 Intent 분류와 VendorFacts·MonthFacts 데이터 Gateway 구현','OpenAI API 기반 예외 원인 설명, 다음 작업 안내, 이메일·보고문구 초안 생성','업체명·업체코드·금액·사업자번호 마스킹','LLM 응답 검증 및 실패 시 Rule 기반 fallback 적용','낙관적 동시성 제어, RBAC, 감사로그, 파일 보안 및 자동화 테스트 구축']],
    ['검증된 결과',['실제 ERP 데이터 기준 <b>97개 업체, 약 5,138건, 약 140억 원 규모</b>의 입고 데이터 검증','입고 Summary 조회 <b>약 32.5초 → 1.3초</b>','업체 목록 조회 <b>60초 이상 → 1.1초</b>','SQL 날짜 범위 조건으로 DB 단계에서 데이터를 필터링하도록 개선']]],
   kpi:[['97개','거래처'],['~5,138건','검증'],['32.5→1.3초','Summary 조회'],['60→1.1초','업체 목록']]},
  {g:'featured', ico:'🗂️', name:'VIEWCS ERP 유지보수 이력관리·업무자동화', kind:'Enterprise Web', when:'2026.08 ~', st:'운영 중',
@@ -124,32 +134,6 @@ const P = [
  {g:'semi', ico:'🦺', name:"Don't Worry (작업자 행동 분류 시스템)", when:'2025.09', short:'OpenPose 관절 데이터와 심박수로 작업자의 피로/흥분/정상 상태를 분류해 사고 예방', tech:['OpenCV','OpenPose','MLP'],
   sec:[['역할',['총 3명 (백엔드 3)','실험 설계 및 진행, OpenPose 기반 관절 위치 추출, MLP 모델 개발 및 최적화']],['성과',['작업자 상태 분류 정확도 <b>78%</b>','위험 행동 감지 알림으로 사고 가능성 <b>30% 감소</b> 효과 확인']]]}
 ];
-const card = (p, i) => `<button type="button" class="pcard" data-p="${i}"><span class="ico">${p.ico}</span><b>${esc(p.name)}</b><p>${esc(p.short)}</p>
- <span class="meta">${p.st ? `<span class="tag st ${ST[p.st] || ''}">${esc(p.st)}</span>` : ''}${p.kind ? `<span class="tag">${esc(p.kind)}</span>` : ''}${p.when ? `<span class="tag">${esc(p.when)}</span>` : ''}</span>
- <span class="more">자세히 보기 →</span></button>`;
-['featured', 'additional', 'semi'].forEach(g => set(g, P.map((p, i) => p.g === g ? card(p, i) : '').join('')));
-
-const dlg = $('#pd');
-const open = i => {
-  const p = P[i];
-  $('#pdBody').innerHTML = `<span class="ico">${p.ico}</span><h3>${esc(p.name)}</h3>
-   <div class="meta">${p.st ? `<span class="tag st ${ST[p.st] || ''}">${esc(p.st)}</span> ` : ''}${p.kind ? `<span class="tag">${esc(p.kind)}</span> ` : ''}${p.when ? `<span class="tag">${esc(p.when)}</span>` : ''}</div>
-   ${p.call ? `<div class="call">${esc(p.call)}</div>` : `<p>${esc(p.short)}</p>`}
-   ${p.kpi ? `<div class="kpi">${p.kpi.map(k => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>` : ''}
-   ${p.sec.map(s => `<h4>${s[0]}</h4>${li(s[1])}`).join('')}
-   ${p.tech ? `<h4>기술 환경</h4><p>${p.tech.map(t => `<span class="tag" style="background:#f5f5f7">${esc(t)}</span>`).join(' ')}</p>` : ''}
-   ${p.note ? `<div class="gray">${esc(p.note)}</div>` : ''}
-   ${p.demo ? `<a class="cta go" href="demo.html">데모로 직접 해 보기</a>` : ''}`;
-  dlg.showModal(); dlg.scrollTop = 0;
-};
-document.addEventListener('click', e => {
-  const c = e.target.closest('[data-p]'); if (c) { open(+c.dataset.p); return; }
-  if (e.target.closest('[data-close-pd]')) dlg.close();
-  const z = e.target.closest('[data-zoom]'); if (z) { $('#zoomImg').src = z.src; $('#zoomImg').alt = z.alt; $('#zoom').showModal(); }
-});
-[dlg, $('#zoom')].filter(Boolean).forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-
-/* ---------- Skills ---------- */
 const SK = [
  ['Hard Skills', [
   ['AI Backend · API','Python, FastAPI, SQLAlchemy, Alembic, Celery, Redis, SSE, Java, Spring/JAX-RS, REST API, WebSocket'],
@@ -169,5 +153,81 @@ const SK = [
   ['검증·테스트','Postman'],
   ['배포·운영','Docker Compose, Nginx, PostgreSQL 튜닝, Prometheus, cAdvisor, Grafana, 이미지 기반 배포·롤백, SMTP, AWS · CI/CD 경험',1]]]
 ];
-set('skillGrid', SK.map(([h, a]) => `<div><h3>${h}</h3>${a.map((x, i) => `<details ${i < 2 ? 'open' : ''}><summary class="${x[2] ? 'hl' : ''}">${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div>`).join(''));
+
+/* career: first 4 items shown, rest folded */
+set('timeline', CAREER.map((c, n) => {
+  const head = c.items.slice(0, n ? 3 : 4), rest = c.items.slice(n ? 3 : 4);
+  return `<div class="row"><span class="lab">${esc(c.when.replace(' ~ ', ' –\n'))}</span><span class="tx"><b>${esc(c.co)}</b><small>${esc(c.role)}</small>${li(head.map(esc))}${rest.length ? `<div class="fold" hidden>${li(rest.map(esc))}</div><button type="button" class="more" data-fold data-t="${rest.length}개 더 보기">${rest.length}개 더 보기</button>` : ''}</span></div>`;
+}).join(''));
+document.querySelectorAll('#timeline .lab').forEach(l => l.style.whiteSpace = innerWidth > 600 ? 'pre-line' : 'normal');
+
+set('focusGrid', FOCUS.map(f => `<div class="row"><span class="lab">${esc(f[0])}</span><span class="tx">${esc(f[1])}<small>${esc(f[2])}</small></span></div>`).join(''));
+set('decisions', DEC.map(d => `<div class="row"><span class="tx"><b>${esc(d[0])}</b><small>${esc(d[1])}</small></span></div>`).join(''));
+
+const stCls = s => !s ? '' : (s.includes('개발') ? 'wip' : (s === '완료' ? '' : 'live'));
+const row = (p, i) => `<button type="button" class="row" data-p="${i}"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.short)}</small></span>${p.st ? `<span class="state ${stCls(p.st)}">${esc(p.st)}</span>` : (p.when ? `<span class="state">${esc(p.when)}</span>` : '')}${ic('right').replace('class="i"', 'class="i go"')}</button>`;
+set('featuredList', P.map((p, i) => p.g === 'featured' ? row(p, i) : '').join(''));
+set('additional', P.map((p, i) => p.g === 'additional' ? row(p, i) : '').join(''));
+set('semi', P.map((p, i) => p.g === 'semi' ? row(p, i) : '').join(''));
+
+const dlg = $('#pd');
+const open = i => {
+  const p = P[i];
+  const meta = [p.kind, p.when, p.st].filter(Boolean).join(' · ');
+  $('#pdBody').innerHTML = `${meta ? `<p class="kicker">${esc(meta)}</p>` : ''}<h3>${esc(p.name)}</h3>
+   <p class="lead">${esc(p.call || p.short)}</p>
+   ${p.kpi ? `<div class="kv">${p.kpi.map(k => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>` : ''}
+   ${p.sec.map(s => `<h4>${s[0]}</h4>${li(s[1])}`).join('')}
+   ${p.tech ? `<h4>기술 · 역할</h4><p class="techs">${p.tech.map(esc).join(' · ')}</p>` : ''}
+   ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
+   ${p.demo ? `<div class="acts"><a class="btn pri" href="demo.html">데모 해 보기</a></div>` : ''}`;
+  dlg.showModal(); dlg.scrollTop = 0;
+};
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* skills: segmented tabs */
+let tab = 0;
+const drawSkills = () => {
+  set('skillTabs', SK.map((s, i) => `<button type="button" role="tab" class="${i === tab ? 'on' : ''}" data-tab="${i}">${s[0]}</button>`).join(''));
+  set('skillGrid', SK[tab][1].map(x => `<div class="row"><span class="tx"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></div>`).join(''));
+};
+drawSkills();
+
+/* toasts */
+const toast = msg => {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $('#toasts').appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 2800);
+};
+
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-p]'); if (p) { open(+p.dataset.p); return; }
+  const f = e.target.closest('[data-fold]'); if (f) { const box = f.previousElementSibling; box.hidden = !box.hidden; f.textContent = box.hidden ? f.dataset.t : '접기'; return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { tab = +tb.dataset.tab; drawSkills(); return; }
+  if (e.target.closest('[data-close]')) $('#shell').classList.remove('open');
+  if (e.target.closest('.nav a[href^="#"]')) $('#shell').classList.remove('open');
+});
+$('#ham').addEventListener('click', () => $('#shell').classList.add('open'));
+
+/* theme */
+const applyTheme = d => { document.documentElement.classList.toggle('dk', d); $('#theme').innerHTML = ic(d ? 'sun' : 'moon'); document.querySelector('meta[name=theme-color]').content = d ? '#000000' : '#f5f5f7'; };
+let dark = localStorage.getItem('pf-dark') === '1'; applyTheme(dark);
+$('#theme').addEventListener('click', () => { dark = !dark; localStorage.setItem('pf-dark', dark ? '1' : '0'); applyTheme(dark); toast(dark ? '다크 모드로 바꿨어요' : '라이트 모드로 바꿨어요'); });
+
+/* copy mail */
+$('#copyMail').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('dndnjsrud123@gmail.com'); toast('이메일 주소를 복사했어요'); }
+  catch { location.href = 'mailto:dndnjsrud123@gmail.com'; }
+});
+
+/* active section */
+const secs = [...document.querySelectorAll('.page section')];
+const bar = $('.bar');
+const onScroll = () => {
+  bar.classList.toggle('sh', scrollY > 8);
+  let cur = secs[0];
+  for (const s of secs) if (s.getBoundingClientRect().top < 120) cur = s;
+  $('#barTitle').textContent = cur.dataset.title;
+  document.querySelectorAll('.nav a[data-sec]').forEach(a => a.classList.toggle('on', a.dataset.sec === cur.id));
+};
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
 })();
