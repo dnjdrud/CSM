@@ -43,8 +43,7 @@
       <button type="button" class="ib ham" id="ham" aria-label="메뉴 열기"><i data-ic="menu"></i></button>
       <span class="bar-title" id="barTitle">홈</span>
       <span class="bar-r">
-        <a class="bar-link" href="https://github.com/dnjdrud/" target="_blank" rel="noopener"><i data-ic="git"></i><span>GitHub</span></a>
-        <button type="button" class="bar-link" data-copy="dndnjsrud123@gmail.com" data-msg="이메일 주소를 복사했어요"><i data-ic="mail"></i><span>이메일</span></button>
+        <span class="lang"><button type="button" class="ib" id="langBtn" aria-label="언어" title="언어" aria-haspopup="true" aria-expanded="false"><i data-ic="globe"></i></button><span class="lang-menu" id="langMenu" role="menu" hidden><button type="button" role="menuitemradio" data-lang="ko"><span>한국어</span><i data-ic="check"></i></button><button type="button" role="menuitemradio" data-lang="en"><span>English</span><i data-ic="check"></i></button></span></span>
         <button type="button" class="ib theme" id="theme" aria-label="다크 모드"><i data-ic="moon"></i></button>
       </span>
     </header>
@@ -160,6 +159,7 @@
 <dialog id="demoSheet" class="sheet big"><div class="grab"></div><div class="big-head"><b>AI Officer 데모</b><div class="seg sm" id="demoTabs"><button type="button" class="on" data-dt="demo.html?embed=1">사용자 앱</button><button type="button" data-dt="admin.html?embed=1">어드민</button></div><small>예시 데이터 · 백엔드 연결 없음</small><a class="ib" id="demoNew" href="demo.html" target="_blank" rel="noopener" aria-label="새 창으로 열기" title="새 창으로 열기"><i data-ic="ext"></i></a><form method="dialog"><button class="ib sheet-x2" aria-label="닫기"><i data-ic="x"></i></button></form></div><iframe id="demoFrame" title="AI Officer 데모" loading="lazy"></iframe></dialog>
 <dialog id="pd" class="sheet"><div class="grab"></div><form method="dialog"><button class="ib sheet-x" aria-label="닫기"><i data-ic="x"></i></button></form><div class="sheet-scroll"><div id="pdBody"></div></div></dialog>
 <dialog id="phoneSheet" class="sheet act"><div class="grab"></div><p class="act-t">010-8515-6319</p><div class="act-list"><button type="button" data-copy="010-8515-6319" data-msg="전화번호를 복사했어요" data-close-act><i data-ic="copy"></i>번호 복사</button><a href="tel:01085156319" data-close-act><i data-ic="phone"></i>전화 걸기</a></div><form method="dialog"><button class="act-cancel">취소</button></form></dialog>
+<script src="pf-en.js"></script>
 <script src="pf.js"></script>
 </body>
 </html>

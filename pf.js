@@ -18,6 +18,8 @@ const S = {
  right:'<path d="m9 18 6-6-6-6"/>',
  phone:'<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
  copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
  ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
 };
 const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${S[k] || ''}</svg>`;
@@ -157,18 +159,38 @@ const SK = [
   ['배포·운영','Docker Compose, Nginx, PostgreSQL 튜닝, Prometheus, cAdvisor, Grafana, 이미지 기반 배포·롤백, SMTP, AWS · CI/CD 경험',1]]]
 ];
 
+/* language */
+const qLang = new URLSearchParams(location.search).get('lang');
+if (qLang === 'en' || qLang === 'ko') localStorage.setItem('pf-lang', qLang);
+const EN = !!window.PF_EN && (qLang || localStorage.getItem('pf-lang')) === 'en';
+const U = EN ? PF_EN.ui : {rep:'대표 프로젝트:', demo:'데모 보기', detail:'자세히', more: n => `${n}개 더 보기`, fold:'접기', tech:'기술 · 역할', tryDemo:'데모 해 보기', copied:'복사했어요', dark:'다크 모드로 바꿨어요', light:'라이트 모드로 바꿨어요', lang:'한국어로 바꿨어요'};
+const PK = P;
+if (EN) {
+  CAREER.splice(0, CAREER.length, ...PF_EN.CAREER);
+  FOCUS.splice(0, FOCUS.length, ...PF_EN.FOCUS);
+  DEC.splice(0, DEC.length, ...PF_EN.DEC);
+  SK.splice(0, SK.length, ...PF_EN.SK);
+  const pe = P.map((p, i) => ({...p, ...PF_EN.P[i], tech: p.tech && p.tech.map(t => PF_EN.TECH[t] || t), stKo: p.st}));
+  P.splice(0, P.length, ...pe);
+  document.documentElement.lang = 'en'; document.title = PF_EN.title;
+  const D = PF_EN.dict, tr = v => { const k = v.trim(); return D[k] ? v.replace(k, D[k]) : v; };
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) if (n.nodeValue.trim()) n.nodeValue = tr(n.nodeValue);
+  document.querySelectorAll('[aria-label],[title],[alt],[data-msg],[data-title]').forEach(e => ['aria-label','title','alt','data-msg','data-title'].forEach(a => { if (e.hasAttribute(a)) e.setAttribute(a, tr(e.getAttribute(a))); }));
+}
+
 /* career: first 4 items shown, rest folded */
 set('timeline', CAREER.map((c, n) => {
   const head = c.items.slice(0, n ? 3 : 4), rest = c.items.slice(n ? 3 : 4);
-  return `<div class="row"><span class="lab">${esc(c.when.replace(' ~ ', ' –\n'))}</span><span class="tx"><b>${esc(c.co)}</b><small>${esc(c.role)}</small>${c.now ? `<span class="rep"><span>대표 프로젝트: <b>AI Officer</b></span><button type="button" class="btn sm pri" data-demo>데모 보기</button><button type="button" class="btn sm" data-p="0">자세히</button></span>` : ''}${li(head.map(esc))}${rest.length ? `<div class="fold" hidden>${li(rest.map(esc))}</div><button type="button" class="more" data-fold data-t="${rest.length}개 더 보기">${rest.length}개 더 보기</button>` : ''}</span></div>`;
+  return `<div class="row"><span class="lab">${esc(c.when.replace(' ~ ', ' –\n'))}</span><span class="tx"><b>${esc(c.co)}</b><small>${esc(c.role)}</small>${c.now ? `<span class="rep"><span>${U.rep} <b>AI Officer</b></span><button type="button" class="btn sm pri" data-demo>${U.demo}</button><button type="button" class="btn sm" data-p="0">${U.detail}</button></span>` : ''}${li(head.map(esc))}${rest.length ? `<div class="fold" hidden>${li(rest.map(esc))}</div><button type="button" class="more" data-fold data-t="${U.more(rest.length)}">${U.more(rest.length)}</button>` : ''}</span></div>`;
 }).join(''));
 document.querySelectorAll('#timeline .lab').forEach(l => l.style.whiteSpace = innerWidth > 600 ? 'pre-line' : 'normal');
 
 set('focusGrid', FOCUS.map(f => `<div class="row"><span class="lab">${esc(f[0])}</span><span class="tx">${esc(f[1])}<small>${esc(f[2])}</small></span></div>`).join(''));
 set('decisions', DEC.map(d => `<div class="row"><span class="tx"><b>${esc(d[0])}</b><small>${esc(d[1])}</small></span></div>`).join(''));
 
-const stCls = s => !s ? '' : (s.includes('개발') ? 'wip' : (s === '완료' ? '' : 'live'));
-const row = (p, i) => `<button type="button" class="row" data-p="${i}"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.short)}</small></span>${p.st ? `<span class="state ${stCls(p.st)}">${esc(p.st)}</span>` : (p.when ? `<span class="state">${esc(p.when)}</span>` : '')}${ic('right').replace('class="i"', 'class="i go"')}</button>`;
+const stCls0 = s => !s ? '' : (s.includes('개발') ? 'wip' : (s === '완료' ? '' : 'live'));
+const row = (p, i) => `<button type="button" class="row" data-p="${i}"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.short)}</small></span>${p.st ? `<span class="state ${stCls0(p.stKo || p.st)}">${esc(p.st)}</span>` : (p.when ? `<span class="state">${esc(p.when)}</span>` : '')}${ic('right').replace('class="i"', 'class="i go"')}</button>`;
 set('featuredList', P.map((p, i) => p.g === 'featured' ? row(p, i) : '').join(''));
 set('additional', P.map((p, i) => p.g === 'additional' ? row(p, i) : '').join(''));
 set('semi', P.map((p, i) => p.g === 'semi' ? row(p, i) : '').join(''));
@@ -181,9 +203,9 @@ const open = i => {
    <p class="lead">${esc(p.call || p.short)}</p>
    ${p.kpi ? `<div class="kv">${p.kpi.map(k => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>` : ''}
    ${p.sec.map(s => `<h4>${s[0]}</h4>${li(s[1])}`).join('')}
-   ${p.tech ? `<h4>기술 · 역할</h4><p class="techs">${p.tech.map(esc).join(' · ')}</p>` : ''}
+   ${p.tech ? `<h4>${U.tech}</h4><p class="techs">${p.tech.map(esc).join(' · ')}</p>` : ''}
    ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
-   ${p.demo ? `<div class="acts"><button type="button" class="btn pri" data-demo>데모 해 보기</button></div>` : ''}`;
+   ${p.demo ? `<div class="acts"><button type="button" class="btn pri" data-demo>${U.tryDemo}</button></div>` : ''}`;
   dlg.showModal(); dlg.querySelector('.sheet-scroll').scrollTop = 0;
 };
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -220,7 +242,7 @@ ds.addEventListener('click', e => { if (e.target === ds) ds.close(); });
 const copyText = async (t, msg) => {
   try { await navigator.clipboard.writeText(t); }
   catch { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
-  toast(msg || '복사했어요');
+  toast(msg || U.copied);
 };
 const ps = $('#phoneSheet');
 $('#phoneRow').addEventListener('click', () => ps.showModal());
@@ -231,17 +253,32 @@ document.addEventListener('click', e => {
   const dt = e.target.closest('[data-dt]'); if (dt) { document.querySelectorAll('#demoTabs button').forEach(b => b.classList.toggle('on', b === dt)); df.src = dt.dataset.dt + (dt.dataset.dt.startsWith('admin') && document.documentElement.classList.contains('dk') ? '&dark=1' : ''); $('#demoNew').href = dt.dataset.dt.split('?')[0]; return; }
   const dm = e.target.closest('[data-demo]'); if (dm) { e.preventDefault(); openDemo(); return; }
   const p = e.target.closest('[data-p]'); if (p) { open(+p.dataset.p); return; }
-  const f = e.target.closest('[data-fold]'); if (f) { const box = f.previousElementSibling; box.hidden = !box.hidden; f.textContent = box.hidden ? f.dataset.t : '접기'; return; }
+  const f = e.target.closest('[data-fold]'); if (f) { const box = f.previousElementSibling; box.hidden = !box.hidden; f.textContent = box.hidden ? f.dataset.t : U.fold; return; }
   const tb = e.target.closest('[data-tab]'); if (tb) { tab = +tb.dataset.tab; drawSkills(); return; }
   if (e.target.closest('[data-close]')) $('#shell').classList.remove('open');
   if (e.target.closest('.nav a[href^="#"]')) $('#shell').classList.remove('open');
 });
 $('#ham').addEventListener('click', () => $('#shell').classList.add('open'));
 
+/* language menu */
+const lm = $('#langMenu'), lb = $('#langBtn');
+lm.querySelectorAll('[data-lang]').forEach(b => { const on = (b.dataset.lang === 'en') === EN; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+lb.addEventListener('click', e => { e.stopPropagation(); lm.hidden = !lm.hidden; lb.setAttribute('aria-expanded', !lm.hidden); });
+document.addEventListener('click', e => { if (!lm.hidden && !e.target.closest('#langMenu')) { lm.hidden = true; lb.setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lm.hidden = true; });
+lm.addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]'); if (!b) return;
+  lm.hidden = true; if ((b.dataset.lang === 'en') === EN) return;
+  localStorage.setItem('pf-lang', b.dataset.lang); sessionStorage.setItem('pf-y', scrollY);
+  const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href);
+});
+const y0 = sessionStorage.getItem('pf-y');
+if (y0 != null) { sessionStorage.removeItem('pf-y'); requestAnimationFrame(() => { scrollTo(0, +y0); toast(U.lang); }); }
+
 /* theme */
 const applyTheme = d => { document.documentElement.classList.toggle('dk', d); $('#theme').innerHTML = ic(d ? 'sun' : 'moon'); document.querySelector('meta[name=theme-color]').content = d ? '#000000' : '#f5f5f7'; };
 let dark = localStorage.getItem('pf-dark') === '1'; applyTheme(dark);
-$('#theme').addEventListener('click', () => { dark = !dark; localStorage.setItem('pf-dark', dark ? '1' : '0'); applyTheme(dark); toast(dark ? '다크 모드로 바꿨어요' : '라이트 모드로 바꿨어요'); });
+$('#theme').addEventListener('click', () => { dark = !dark; localStorage.setItem('pf-dark', dark ? '1' : '0'); applyTheme(dark); toast(dark ? U.dark : U.light); });
 
 /* copy mail */
 
