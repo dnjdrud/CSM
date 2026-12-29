@@ -15,7 +15,8 @@ const S = {
  play:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 6 4-6 4Z"/>',
  git:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
- right:'<path d="m9 18 6-6-6-6"/>'
+ right:'<path d="m9 18 6-6-6-6"/>',
+ ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
 };
 const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${S[k] || ''}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -180,10 +181,18 @@ const open = i => {
    ${p.sec.map(s => `<h4>${s[0]}</h4>${li(s[1])}`).join('')}
    ${p.tech ? `<h4>기술 · 역할</h4><p class="techs">${p.tech.map(esc).join(' · ')}</p>` : ''}
    ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
-   ${p.demo ? `<div class="acts"><a class="btn pri" href="demo.html">데모 해 보기</a></div>` : ''}`;
+   ${p.demo ? `<div class="acts"><button type="button" class="btn pri" data-demo>데모 해 보기</button></div>` : ''}`;
   dlg.showModal(); dlg.scrollTop = 0;
 };
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* drag the grab bar down to close a sheet (phones) */
+document.querySelectorAll('.sheet .grab').forEach(g => {
+  let y0 = null; const d = g.closest('dialog');
+  g.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, {passive: true});
+  g.addEventListener('touchmove', e => { if (y0 != null) { const dy = Math.max(0, e.touches[0].clientY - y0); d.style.transform = `translateY(${dy}px)`; } }, {passive: true});
+  g.addEventListener('touchend', e => { const dy = e.changedTouches[0].clientY - y0; d.style.transform = ''; y0 = null; if (dy > 90) d.close(); });
+});
 
 /* skills: segmented tabs */
 let tab = 0;
@@ -199,7 +208,15 @@ const toast = msg => {
   setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 2800);
 };
 
+const ds = $('#demoSheet'), df = $('#demoFrame');
+const openDemo = () => {
+  if (dlg.open) dlg.close();
+  if (!df.src) df.src = 'demo.html?embed=1' + (document.documentElement.classList.contains('dk') ? '&dark=1' : '');
+  ds.showModal(); $('#shell').classList.remove('open');
+};
+ds.addEventListener('click', e => { if (e.target === ds) ds.close(); });
 document.addEventListener('click', e => {
+  const dm = e.target.closest('[data-demo]'); if (dm) { e.preventDefault(); openDemo(); return; }
   const p = e.target.closest('[data-p]'); if (p) { open(+p.dataset.p); return; }
   const f = e.target.closest('[data-fold]'); if (f) { const box = f.previousElementSibling; box.hidden = !box.hidden; f.textContent = box.hidden ? f.dataset.t : '접기'; return; }
   const tb = e.target.closest('[data-tab]'); if (tb) { tab = +tb.dataset.tab; drawSkills(); return; }
