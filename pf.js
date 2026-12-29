@@ -213,7 +213,7 @@ const toast = msg => {
 const ds = $('#demoSheet'), df = $('#demoFrame');
 const openDemo = () => {
   if (dlg.open) dlg.close();
-  if (!df.src) df.src = 'demo.html?embed=1' + (document.documentElement.classList.contains('dk') ? '&dark=1' : '');
+  if (!df.getAttribute('src')) df.src = 'demo.html?embed=1';
   ds.showModal(); $('#shell').classList.remove('open');
 };
 ds.addEventListener('click', e => { if (e.target === ds) ds.close(); });
@@ -228,6 +228,7 @@ ps.addEventListener('click', e => { if (e.target === ps) ps.close(); });
 document.addEventListener('click', e => {
   const cp = e.target.closest('[data-copy]'); if (cp) { copyText(cp.dataset.copy, cp.dataset.msg); if (cp.hasAttribute('data-close-act')) ps.close(); return; }
   if (e.target.closest('[data-close-act]')) { setTimeout(() => ps.close(), 50); }
+  const dt = e.target.closest('[data-dt]'); if (dt) { document.querySelectorAll('#demoTabs button').forEach(b => b.classList.toggle('on', b === dt)); df.src = dt.dataset.dt + (dt.dataset.dt.startsWith('admin') && document.documentElement.classList.contains('dk') ? '&dark=1' : ''); $('#demoNew').href = dt.dataset.dt.split('?')[0]; return; }
   const dm = e.target.closest('[data-demo]'); if (dm) { e.preventDefault(); openDemo(); return; }
   const p = e.target.closest('[data-p]'); if (p) { open(+p.dataset.p); return; }
   const f = e.target.closest('[data-fold]'); if (f) { const box = f.previousElementSibling; box.hidden = !box.hidden; f.textContent = box.hidden ? f.dataset.t : '접기'; return; }
