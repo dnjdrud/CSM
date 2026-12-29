@@ -16,6 +16,8 @@ const S = {
  git:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
  right:'<path d="m9 18 6-6-6-6"/>',
+ phone:'<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+ copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
  ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
 };
 const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${S[k] || ''}</svg>`;
@@ -66,7 +68,7 @@ const DEC = [
  ['UI/UX','사용자 앱·어드민을 Apple 스타일(한 가지 파랑, Pretendard, 다크 모드, 바텀시트·토스트)로 재설계, 시안을 먼저 보여 주고 승인된 것만 반영'],
  ['IT 통제','고객사 보안평가 항목의 담당 부서·개선사항·증빙 책임 정리']];
 const P = [
- {g:'featured', ico:'🧠', name:'AI Officer 전사 Generative AI 플랫폼 재설계·고도화', kind:'Enterprise AI', when:'2026.07 ~', st:'운영·개선 중',
+ {g:'featured', ico:'🧠', name:'AI Officer 전사 Generative AI 플랫폼 재설계·고도화', kind:'Enterprise AI', when:'2026.07 – 현재', st:'운영·개선 중',
   short:'약 550명이 쓰는 전사 AI 플랫폼의 보안·권한·비용·사용성 한계를 재설계 (리드)',
   tech:['Python','FastAPI','LangGraph','Milvus','RAG','React','TypeScript','Docker'], demo:1,
   call:'약 550명이 쓰는 전사 Generative AI 플랫폼을 재설계·고도화한 프로젝트 (리드)',
@@ -81,7 +83,7 @@ const P = [
    ['담당 범위',['ERP(MSSQL)의 입고·반품·거래처·품목·발주 데이터를 read-only로 연동','구매 데이터 표준화와 업체별 마감 Workflow 설계','ERP 자료·업체 회신 Excel·세금계산서 대사 및 예외 탐지 로직 구현','Decimal 기반 Rule Engine과 LLM의 책임 분리','업무 Intent 분류와 VendorFacts·MonthFacts 데이터 Gateway 구현','OpenAI API 기반 예외 원인 설명, 다음 작업 안내, 이메일·보고문구 초안 생성','업체명·업체코드·금액·사업자번호 마스킹','LLM 응답 검증 및 실패 시 Rule 기반 fallback 적용','낙관적 동시성 제어, RBAC, 감사로그, 파일 보안 및 자동화 테스트 구축']],
    ['검증된 결과',['실제 ERP 데이터 기준 <b>97개 업체, 약 5,138건, 약 140억 원 규모</b>의 입고 데이터 검증','입고 Summary 조회 <b>약 32.5초 → 1.3초</b>','업체 목록 조회 <b>60초 이상 → 1.1초</b>','SQL 날짜 범위 조건으로 DB 단계에서 데이터를 필터링하도록 개선']]],
   kpi:[['97개','거래처'],['~5,138건','검증'],['32.5→1.3초','Summary 조회'],['60→1.1초','업체 목록']]},
- {g:'featured', ico:'🗂️', name:'VIEWCS ERP 유지보수 이력관리·업무자동화', kind:'Enterprise Web', when:'2026.08 ~', st:'운영 중',
+ {g:'featured', ico:'🗂️', name:'VIEWCS ERP 유지보수 이력관리·업무자동화', kind:'Enterprise Web', when:'2026.08 – 현재', st:'운영 중',
   short:'외부 게시판과 내부 승인·테스트·배포 이력의 단절을 하나의 운영 시스템으로',
   tech:['Next.js','React','TypeScript','Prisma','PostgreSQL','Docker','Nginx'],
   call:'외부 ERP 유지보수 게시판과 내부 승인·테스트·배포 절차를 연결한 실운영 Enterprise Web 시스템',
@@ -158,7 +160,7 @@ const SK = [
 /* career: first 4 items shown, rest folded */
 set('timeline', CAREER.map((c, n) => {
   const head = c.items.slice(0, n ? 3 : 4), rest = c.items.slice(n ? 3 : 4);
-  return `<div class="row"><span class="lab">${esc(c.when.replace(' ~ ', ' –\n'))}</span><span class="tx"><b>${esc(c.co)}</b><small>${esc(c.role)}</small>${li(head.map(esc))}${rest.length ? `<div class="fold" hidden>${li(rest.map(esc))}</div><button type="button" class="more" data-fold data-t="${rest.length}개 더 보기">${rest.length}개 더 보기</button>` : ''}</span></div>`;
+  return `<div class="row"><span class="lab">${esc(c.when.replace(' ~ ', ' –\n'))}</span><span class="tx"><b>${esc(c.co)}</b><small>${esc(c.role)}</small>${c.now ? `<span class="rep"><span>대표 프로젝트: <b>AI Officer</b></span><button type="button" class="btn sm pri" data-demo>데모 보기</button><button type="button" class="btn sm" data-p="0">자세히</button></span>` : ''}${li(head.map(esc))}${rest.length ? `<div class="fold" hidden>${li(rest.map(esc))}</div><button type="button" class="more" data-fold data-t="${rest.length}개 더 보기">${rest.length}개 더 보기</button>` : ''}</span></div>`;
 }).join(''));
 document.querySelectorAll('#timeline .lab').forEach(l => l.style.whiteSpace = innerWidth > 600 ? 'pre-line' : 'normal');
 
@@ -182,7 +184,7 @@ const open = i => {
    ${p.tech ? `<h4>기술 · 역할</h4><p class="techs">${p.tech.map(esc).join(' · ')}</p>` : ''}
    ${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
    ${p.demo ? `<div class="acts"><button type="button" class="btn pri" data-demo>데모 해 보기</button></div>` : ''}`;
-  dlg.showModal(); dlg.scrollTop = 0;
+  dlg.showModal(); dlg.querySelector('.sheet-scroll').scrollTop = 0;
 };
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
@@ -215,7 +217,17 @@ const openDemo = () => {
   ds.showModal(); $('#shell').classList.remove('open');
 };
 ds.addEventListener('click', e => { if (e.target === ds) ds.close(); });
+const copyText = async (t, msg) => {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast(msg || '복사했어요');
+};
+const ps = $('#phoneSheet');
+$('#phoneRow').addEventListener('click', () => ps.showModal());
+ps.addEventListener('click', e => { if (e.target === ps) ps.close(); });
 document.addEventListener('click', e => {
+  const cp = e.target.closest('[data-copy]'); if (cp) { copyText(cp.dataset.copy, cp.dataset.msg); if (cp.hasAttribute('data-close-act')) ps.close(); return; }
+  if (e.target.closest('[data-close-act]')) { setTimeout(() => ps.close(), 50); }
   const dm = e.target.closest('[data-demo]'); if (dm) { e.preventDefault(); openDemo(); return; }
   const p = e.target.closest('[data-p]'); if (p) { open(+p.dataset.p); return; }
   const f = e.target.closest('[data-fold]'); if (f) { const box = f.previousElementSibling; box.hidden = !box.hidden; f.textContent = box.hidden ? f.dataset.t : '접기'; return; }
@@ -231,10 +243,7 @@ let dark = localStorage.getItem('pf-dark') === '1'; applyTheme(dark);
 $('#theme').addEventListener('click', () => { dark = !dark; localStorage.setItem('pf-dark', dark ? '1' : '0'); applyTheme(dark); toast(dark ? '다크 모드로 바꿨어요' : '라이트 모드로 바꿨어요'); });
 
 /* copy mail */
-$('#copyMail').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('dndnjsrud123@gmail.com'); toast('이메일 주소를 복사했어요'); }
-  catch { location.href = 'mailto:dndnjsrud123@gmail.com'; }
-});
+
 
 /* active section */
 const secs = [...document.querySelectorAll('.page section')];

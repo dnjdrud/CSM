@@ -21,7 +21,7 @@
       <a class="brand" href="#home"><span class="mk">우</span><span><b>우원경</b><small>AI Backend Engineer</small></span></a>
       <button type="button" class="ib nav-x" data-close aria-label="메뉴 닫기"><i data-ic="x"></i></button>
     </div>
-    <a class="cv" href="mailto:dndnjsrud123@gmail.com"><i data-ic="mail"></i>연락하기</a>
+    <div class="quick"><button type="button" data-copy="010-8515-6319" data-msg="전화번호를 복사했어요" aria-label="전화번호 복사" title="전화번호 복사"><i data-ic="phone"></i></button><button type="button" data-copy="dndnjsrud123@gmail.com" data-msg="이메일 주소를 복사했어요" aria-label="이메일 복사" title="이메일 복사"><i data-ic="mail"></i></button><a href="https://github.com/dnjdrud/" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i data-ic="git"></i></a></div>
     <p class="grp">포트폴리오</p>
     <a href="#home" data-sec="home"><i data-ic="home"></i>홈</a>
     <a href="#career" data-sec="career"><i data-ic="brief"></i>경력</a>
@@ -44,7 +44,7 @@
       <span class="bar-title" id="barTitle">홈</span>
       <span class="bar-r">
         <a class="bar-link" href="https://github.com/dnjdrud/" target="_blank" rel="noopener"><i data-ic="git"></i><span>GitHub</span></a>
-        <button type="button" class="bar-link" id="copyMail"><i data-ic="mail"></i><span>이메일</span></button>
+        <button type="button" class="bar-link" data-copy="dndnjsrud123@gmail.com" data-msg="이메일 주소를 복사했어요"><i data-ic="mail"></i><span>이메일</span></button>
         <button type="button" class="ib theme" id="theme" aria-label="다크 모드"><i data-ic="moon"></i></button>
       </span>
     </header>
@@ -56,8 +56,7 @@
           <div>
             <p class="role">AI Backend · LLM Application Engineer</p>
             <h1 class="ttl">우원경</h1>
-            <p class="one">기업의 업무 문제를 AI와 소프트웨어로 해결하는 엔지니어입니다.</p>
-            <div class="acts"><button type="button" class="btn pri" data-demo>AI Officer 데모 보기</button><a class="btn" href="mailto:dndnjsrud123@gmail.com">연락하기</a></div>
+            <p class="one">경영지원 실무를 하다 개발자로 전향해, 개발자가 아닌 사용자의 시선에서 매일 쓰기 편한 AI를 만드는 엔지니어입니다.</p>
           </div>
         </div>
         <div class="kpis">
@@ -65,6 +64,10 @@
           <div><b>80/80</b><span>직원 관점 AI 품질 평가, 문항별 최종</span></div>
           <div><b>32.5초 → 1.3초</b><span>구매마감 검증 조회</span></div>
           <div><b>91% → 48%</b><span>운영 서버 디스크 정리</span></div>
+        </div>
+        <h2 class="h">기술 스택</h2>
+        <div class="chips">
+          <span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>OpenAI API</span><span>RAG</span><span>Milvus</span><span>VLM 문서 파싱</span><span>Langfuse</span><span>faster-whisper</span><span>Celery</span><span>Redis</span><span>SQLAlchemy</span><span>Alembic</span><span>PostgreSQL</span><span>Oracle</span><span>MSSQL</span><span>React</span><span>TypeScript</span><span>PWA · 웹 푸시</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>pytest</span><span>Playwright</span>
         </div>
         <h2 class="h">일하는 원칙</h2>
         <div class="rows">
@@ -105,8 +108,6 @@
         <div class="rows link" id="featuredList"></div>
         <h3 class="h">업무 설계 · 통합 · 보안</h3>
         <div class="rows link" id="additional"></div>
-        <h3 class="h">세미 프로젝트 <small>교육 · 팀 · 사이드</small></h3>
-        <div class="rows link" id="semi"></div>
       </section>
 
       <section id="focus" data-title="Engineering Focus">
@@ -141,8 +142,11 @@
           <div class="row"><span class="lab">운동</span><span class="tx">수영과 헬스를 좋아합니다.</span></div>
           <div class="row"><span class="lab">그 밖에</span><span class="tx">강아지, 글쓰기</span></div>
         </div>
+        <h3 class="h">세미 프로젝트 <small>교육 · 팀 · 사이드</small></h3>
+        <div class="rows link" id="semi"></div>
         <h3 class="h">연락</h3>
         <div class="rows link">
+          <button type="button" class="row" id="phoneRow"><i data-ic="phone"></i><span class="tx"><b>전화</b><small>010-8515-6319</small></span><i data-ic="right" class="go"></i></button>
           <a class="row" href="mailto:dndnjsrud123@gmail.com"><i data-ic="mail"></i><span class="tx"><b>이메일</b><small>dndnjsrud123@gmail.com</small></span><i data-ic="right" class="go"></i></a>
           <a class="row" href="https://github.com/dnjdrud/" target="_blank" rel="noopener"><i data-ic="git"></i><span class="tx"><b>GitHub</b><small>github.com/dnjdrud</small></span><i data-ic="right" class="go"></i></a>
         </div>
@@ -154,7 +158,8 @@
 </div>
 
 <dialog id="demoSheet" class="sheet big"><div class="grab"></div><div class="big-head"><b>AI Officer 데모</b><small>예시 데이터 · 백엔드 연결 없음</small><a class="ib" href="demo.html" target="_blank" rel="noopener" aria-label="새 창으로 열기" title="새 창으로 열기"><i data-ic="ext"></i></a><form method="dialog"><button class="ib sheet-x2" aria-label="닫기"><i data-ic="x"></i></button></form></div><iframe id="demoFrame" title="AI Officer 데모" loading="lazy"></iframe></dialog>
-<dialog id="pd" class="sheet"><div class="grab"></div><form method="dialog"><button class="ib sheet-x" aria-label="닫기"><i data-ic="x"></i></button></form><div id="pdBody"></div></dialog>
+<dialog id="pd" class="sheet"><div class="grab"></div><form method="dialog"><button class="ib sheet-x" aria-label="닫기"><i data-ic="x"></i></button></form><div class="sheet-scroll"><div id="pdBody"></div></div></dialog>
+<dialog id="phoneSheet" class="sheet act"><div class="grab"></div><p class="act-t">010-8515-6319</p><div class="act-list"><button type="button" data-copy="010-8515-6319" data-msg="전화번호를 복사했어요" data-close-act><i data-ic="copy"></i>번호 복사</button><a href="tel:01085156319" data-close-act><i data-ic="phone"></i>전화 걸기</a></div><form method="dialog"><button class="act-cancel">취소</button></form></dialog>
 <script src="pf.js"></script>
 </body>
 </html>
