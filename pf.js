@@ -270,7 +270,7 @@ lm.addEventListener('click', e => {
   const b = e.target.closest('[data-lang]'); if (!b) return;
   lm.hidden = true; if ((b.dataset.lang === 'en') === EN) return;
   localStorage.setItem('pf-lang', b.dataset.lang); sessionStorage.setItem('pf-y', scrollY);
-  const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href);
+  const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); u.hash = ''; location.replace(u.href); } else location.reload();
 });
 const y0 = sessionStorage.getItem('pf-y');
 if (y0 != null) { sessionStorage.removeItem('pf-y'); requestAnimationFrame(() => { scrollTo(0, +y0); toast(U.lang); }); }
