@@ -1,9 +1,9 @@
 /* English content for the portfolio. Same order and shape as the Korean data in pf.js. */
 window.PF_EN = {
-title: 'Wonkyung Woo · AI Backend · LLM Application Engineer',
+title: 'Wonkyoung Woo · AI Backend · LLM Application Engineer',
 /* static page text: Korean text (trimmed) -> English */
 dict: {
- '우원경': 'Wonkyung Woo',
+ '우원경': 'Wonkyoung Woo',
  '우': 'W',
  '메뉴 닫기': 'Close menu', '메뉴 열기': 'Open menu',
  '전화번호를 복사했어요': 'Phone number copied', '이메일 주소를 복사했어요': 'Email address copied',
@@ -11,7 +11,7 @@ dict: {
  '포트폴리오': 'Portfolio', '홈': 'Home', '경력': 'Experience', '대표 프로젝트': 'Featured project', '프로젝트': 'Projects',
  '역량': 'Capabilities', '기술': 'Skills', '바로가기': 'Links', 'AI Officer 데모': 'AI Officer demo',
  '서울 · 2026': 'Seoul · 2026', '다크 모드': 'Dark mode', '언어': 'Language',
- '우원경 프로필 사진': 'Profile photo of Wonkyung Woo',
+ '우원경 프로필 사진': 'Profile photo of Wonkyoung Woo',
  '경영지원 실무 경험을 바탕으로 현업 업무를 이해하는 개발자로서, 사용자 경험과 운영 안정성을 함께 책임지는 AI 엔지니어입니다. LLM·RAG 기반 사내 AI 플랫폼을 기획부터 운영까지 직접 맡아 약 550명의 실제 사용자가 매일 쓰는 서비스를 운영하고 있습니다.':
   'An AI engineer who understands day-to-day business work from hands-on experience in corporate administration, and who owns both user experience and operational stability. I took an in-house LLM and RAG platform from planning to operation myself, and now run a service that about 550 real users rely on every day.',
  '약 550명': '~550 users', '매일 쓰는 전사 AI 플랫폼 리드': 'Lead of a company-wide AI platform used daily',
@@ -59,7 +59,7 @@ dict: {
  '그 밖에': 'Also', '강아지, 글쓰기': 'Dogs, writing',
  '세미 프로젝트': 'Side projects', '교육 · 팀 · 사이드': 'Training · Team · Side',
  '연락': 'Contact', '전화': 'Phone', '이메일': 'Email',
- '© 2026 우원경 · 회사 내부 데이터, 소스 코드, 서버 정보는 공개하지 않습니다.': '© 2026 Wonkyung Woo · Internal company data, source code and server details are not published.',
+ '© 2026 우원경 · 회사 내부 데이터, 소스 코드, 서버 정보는 공개하지 않습니다.': '© 2026 Wonkyoung Woo · Internal company data, source code and server details are not published.',
  '사용자 앱': 'User app', '어드민': 'Admin', '예시 데이터 · 백엔드 연결 없음': 'Sample data · no backend',
  '새 창으로 열기': 'Open in a new window', '닫기': 'Close',
  '번호 복사': 'Copy number', '전화 걸기': 'Call', '취소': 'Cancel'

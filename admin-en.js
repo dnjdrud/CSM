@@ -3,7 +3,7 @@ const D = {'실제 서비스가 아닌 포트폴리오용 예시 데모입니다
  '관리자':'Admin','운영':'Operations','관리':'Management','대시보드':'Dashboard','토큰 사용량':'Token usage','대화 기록 · 오류':'Chat logs · Errors','운영 점검':'Operations check',
  '사용자 · 권한':'Users · Permissions','문서 관리':'Documents','AI 모델 설정':'AI model settings','공지 · 이용안내':'Notices · Guide','관':'A','정보전략 · 예시 계정':'IT Strategy · sample account',
  '메뉴 닫기':'Close menu','메뉴 열기':'Open menu','다크 모드':'Dark mode'};
-document.documentElement.lang = 'en'; document.title = 'AI Officer admin demo · Wonkyung Woo portfolio';
+document.documentElement.lang = 'en'; document.title = 'AI Officer admin demo · Wonkyoung Woo portfolio';
 const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 for (let n; (n = w.nextNode());) { const k = n.nodeValue.trim(); if (D[k]) n.nodeValue = n.nodeValue.replace(k, D[k]); }
 document.querySelectorAll('[aria-label]').forEach(e => { const k = e.getAttribute('aria-label'); if (D[k]) e.setAttribute('aria-label', D[k]); });

@@ -3,7 +3,7 @@
 const q = new URLSearchParams(location.search).get('lang');
 if ((q || localStorage.getItem('pf-lang')) !== 'en') return;
 const D = {
-'← 우원경 포트폴리오':'← Wonkyung Woo portfolio','데모':'Demo','설계':'Design','다른 프로젝트':'Other projects',
+'← 우원경 포트폴리오':'← Wonkyoung Woo portfolio','데모':'Demo','설계':'Design','다른 프로젝트':'Other projects',
 '대표 프로젝트 · Enterprise AI · 2026.07 ~ 운영·개선 중':'Featured project · Enterprise AI · 2026.07 – in operation',
 '전사 Generative AI 플랫폼 재설계·고도화':'Redesign of a company-wide Generative AI platform','리드':'Lead',
 '약 550명이 매일 쓰는 사내 AI 플랫폼(3개 법인 · AI 서비스 7개 · 한국어/영어/태국어)의 구조를 재설계하고, 보안·권한·비용 통제·사용성을 전면 고도화했습니다. 아래 데모는 실제 화면 구성을 그대로 옮기고 데이터만 예시로 바꾼 것입니다. 비서를 누르고 말을 걸어 보세요.':'I redesigned the structure of an in-house AI platform used daily by about 550 people (3 entities · 7 AI services · Korean/English/Thai) and upgraded security, permissions, cost control and usability. The demo below copies the real screen layout with sample data only. Tap an assistant and talk to it.',
@@ -33,12 +33,12 @@ const D = {
 '운영 · 보안':'Operations · Security','그룹웨어 SSO와 2차 인증, 토큰 사용량 제한, 월마감 운영 리포트 자동화. 서버 정리로 디스크 91% → 48%, DB 14GB → 1.9GB, 컨테이너 34 → 29개.':'Groupware SSO and 2FA, token limits, automated monthly operations report. Server cleanup: disk 91% → 48%, DB 14 GB → 1.9 GB, containers 34 → 29.',
 '메일·결재·일정을 말로 맡기면 Agent가 조회하고 결재 문서를 쓰고 결재선을 바꿉니다. 바로 상신, 메일 발송, 휴대폰 승인/반려는 개발 완료, 테스트 전입니다.':'Ask for mail, approvals or schedules in plain words and the agent looks them up, writes approval documents and changes approval lines. Direct submit, mail send and mobile approve/reject are built, not yet tested.',
 '기술':'Tech','회사 내부 데이터, 소스 코드, 서버 정보는 공개하지 않습니다. 이 데모는 화면 구성과 동작 방식을 보여 주기 위한 정적 페이지입니다.':'Internal company data, source code and server details are not published. This demo is a static page that shows the screen layout and behavior.',
-'© 2026 우원경 · 회사 내부 데이터, 소스 코드, 서버 정보는 공개하지 않습니다. 데모와 화면은 예시 데이터입니다.':'© 2026 Wonkyung Woo · Internal company data, source code and server details are not published. Demo and screens use sample data.',
+'© 2026 우원경 · 회사 내부 데이터, 소스 코드, 서버 정보는 공개하지 않습니다. 데모와 화면은 예시 데이터입니다.':'© 2026 Wonkyoung Woo · Internal company data, source code and server details are not published. Demo and screens use sample data.',
 '메뉴 닫기':'Close menu','메뉴 열기':'Open menu','알림':'Notifications','새 알림 2건 · 결재 비서, 주간보고 비서':'2 new notifications · Approval assistant, Weekly report assistant',
 '다크 모드':'Dark mode','사용자 앱 홈 PC 예시화면':'User app home, PC sample screen','모바일 앱 예시화면':'Mobile app sample screen','AI 비서 결재 예시화면':'AI assistant approval sample screen',
 '비서 캐릭터':'Assistant characters','시스템 구조':'System architecture','닫기':'Close'
 };
-document.documentElement.lang = 'en'; document.title = 'AI Officer demo · Wonkyung Woo portfolio';
+document.documentElement.lang = 'en'; document.title = 'AI Officer demo · Wonkyoung Woo portfolio';
 const tr = v => { const k = v.trim(); return D[k] ? v.replace(k, D[k]) : v; };
 const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 for (let n; (n = w.nextNode());) if (n.nodeValue.trim()) n.nodeValue = tr(n.nodeValue);
