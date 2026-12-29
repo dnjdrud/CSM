@@ -15,6 +15,14 @@ const S = {
   right:'<path d="m9 18 6-6-6-6"/>',
   up:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
   clip:'<path d="M13.234 20.252 21 12.3"/><path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486"/>',
+  grid:'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+  chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  server:'<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  doc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+  cpu:'<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+  bell2:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
   stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>'
 };
 const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${S[k] || ''}</svg>`;
@@ -41,22 +49,24 @@ const working = new Set();
 /* ---------- shell ---------- */
 const app = $('#app'), view = $('#view');
 const TITLES = {home:'홈', chat:'통합 AI', secretary:'나만의 AI 비서', search:'사내 지식 검색', meeting:'회의노트', translate:'문서 번역'};
+const ATITLES = {dash:'관리자 · 대시보드', usage:'관리자 · 토큰 사용량', logs:'관리자 · 대화 기록', ops:'관리자 · 운영 점검', users:'관리자 · 사용자 · 권한', docs:'관리자 · 문서 관리', models:'관리자 · AI 모델 설정', notice:'관리자 · 공지'};
 const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 document.querySelectorAll('[data-ic]').forEach(e => e.outerHTML = ic(e.dataset.ic));
 $('#ham').addEventListener('click', () => app.classList.add('nav'));
 document.querySelectorAll('[data-close]').forEach(e => e.addEventListener('click', () => app.classList.remove('nav')));
-$('#theme').addEventListener('click', e => { app.classList.toggle('dk'); e.currentTarget.innerHTML = ic(app.classList.contains('dk') ? 'sun' : 'moon'); });
+$('#theme').addEventListener('click', e => { app.classList.toggle('dk'); e.currentTarget.innerHTML = ic(app.classList.contains('dk') ? 'sun' : 'moon'); const f = $('#adminFrame'); if (f) f.contentWindow.postMessage({dark: app.classList.contains('dk')}, '*'); });
 
 let token = 0; // cancels running scripts when the view changes
 function go(target, opts = {}) {
   const [v, arg] = String(target).split(':');
   token++;
   app.classList.remove('nav');
+  if (v !== 'admin' && $('#adminFrame')) view.innerHTML = '';
   app.dataset.view = v;
-  document.querySelectorAll('.side a').forEach(a => a.classList.toggle('on', a.dataset.go.split(':')[0] === v));
-  $('#barTitle').textContent = TITLES[v] || '';
+  document.querySelectorAll('.side a').forEach(a => a.classList.toggle('on', v === 'admin' ? a.dataset.go === 'admin:' + (arg || 'dash') : a.dataset.go.split(':')[0] === v));
+  $('#barTitle').textContent = v === 'admin' ? ATITLES[arg || 'dash'] : (TITLES[v] || '');
   view.scrollTop = 0;
-  ({home, chat, secretary, search, meeting, translate}[v] || home)(arg, opts);
+  ({home, chat, secretary, search, meeting, translate, admin}[v] || home)(arg, opts);
 }
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]');
@@ -328,6 +338,13 @@ function meeting() {
     $('#rect').textContent = '회의록 완성';
     $('#sum').innerHTML = `<div class="sum"><h5>요약</h5><ul><li>이번 주 문의 1위는 계정 잠금</li><li>이용안내에 잠금 해제 안내를 넣기로 함</li></ul><h5>할 일</h5><ul><li>이지은: 잠금 해제 안내 문구 + 태국어 번역 (금요일까지)</li></ul><h5>정해진 일정</h5><ul><li>다음 달 교육: 1월 2주 차</li></ul><small style="color:var(--m)">정해지지 않은 다음 안건은 지어내지 않아요.</small></div>`;
   });
+}
+
+/* ---------- 관리자 (어드민 화면을 같은 앱 안에) ---------- */
+function admin(v = 'dash') {
+  const f = $('#adminFrame');
+  if (f) { f.contentWindow.postMessage({view: v}, '*'); return; }
+  view.innerHTML = `<iframe id="adminFrame" class="admin-frame" title="관리자" src="admin.html?bare=1&lang=ko&v=${encodeURIComponent(v)}${app.classList.contains('dk') ? '&dark=1' : ''}"></iframe>`;
 }
 
 /* ---------- 문서 번역 ---------- */

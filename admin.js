@@ -143,5 +143,7 @@ document.addEventListener('click', e => {
 $('#ham').addEventListener('click', () => $('#ad').classList.add('nav'));
 $('#theme').addEventListener('click', e => { const d = document.documentElement.classList.toggle('dk'); e.currentTarget.innerHTML = ic(d ? 'sun' : 'moon'); });
 if (new URLSearchParams(location.search).get('dark')) { document.documentElement.classList.add('dk'); $('#theme').innerHTML = ic('sun'); }
-go('dash');
+addEventListener('message', e => { if (e.source !== parent) return; const d = e.data || {}; if (d.view && V[d.view]) go(d.view); if (typeof d.dark === 'boolean') document.documentElement.classList.toggle('dk', d.dark); });
+const v0 = new URLSearchParams(location.search).get('v');
+go(V[v0] ? v0 : 'dash');
 })();

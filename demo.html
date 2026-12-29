@@ -19,7 +19,7 @@
 <header class="pf-top">
   <div class="pf-in">
     <a class="pf-me" href="index.html">← 우원경 포트폴리오</a>
-    <nav><a href="#demo">데모</a><a href="admin.html">어드민 데모</a><a href="#about">설계</a><a href="index.html#projects">다른 프로젝트</a></nav>
+    <nav><a href="#demo">데모</a><a href="#about">설계</a><a href="index.html#projects">다른 프로젝트</a></nav>
   </div>
 </header>
 <main id="top">
@@ -36,6 +36,7 @@
         <button type="button" data-go="search">사내 지식 검색 (RAG)</button>
         <button type="button" data-go="meeting">회의노트</button>
         <button type="button" data-go="chat">통합 AI</button>
+        <button type="button" data-go="admin:dash">관리자 대시보드</button>
       </div>
       <div class="app" id="app" data-view="home">
         <aside class="side" id="side">
@@ -49,6 +50,15 @@
           <a data-go="meeting"><i data-ic="mic"></i>회의노트</a>
           <a data-go="translate"><i data-ic="lang"></i>문서 번역</a>
           <a data-go="search"><i data-ic="book"></i>사내 지식 검색</a>
+          <p class="grp">관리자</p>
+          <a data-go="admin:dash"><i data-ic="grid"></i>대시보드</a>
+          <a data-go="admin:usage"><i data-ic="chart"></i>토큰 사용량</a>
+          <a data-go="admin:logs"><i data-ic="chat"></i>대화 기록 · 오류</a>
+          <a data-go="admin:ops"><i data-ic="server"></i>운영 점검</a>
+          <a data-go="admin:users"><i data-ic="users"></i>사용자 · 권한</a>
+          <a data-go="admin:docs"><i data-ic="doc"></i>문서 관리</a>
+          <a data-go="admin:models"><i data-ic="cpu"></i>AI 모델 설정</a>
+          <a data-go="admin:notice"><i data-ic="bell2"></i>공지 · 이용안내</a>
           <div class="me"><span class="av">홍</span><span><b>홍길동</b><small>기획팀 · 예시 계정</small></span></div>
         </aside>
         <div class="scrim" data-close></div>
@@ -118,7 +128,8 @@
 </main>
 <footer class="pf-foot"><div class="pf-in">© 2026 우원경 · 회사 내부 데이터, 소스 코드, 서버 정보는 공개하지 않습니다. 데모와 화면은 예시 데이터입니다.</div></footer>
 <dialog id="zoom" class="zoom"><form method="dialog"><button class="pd-x" aria-label="닫기">×</button></form><img id="zoomImg" alt=""></dialog>
-<script src="app.js"></script>
+<script src="demo-en.js"></script>
+<script>document.write('<script src="'+(document.documentElement.lang==='en'?'app-en.js':'app.js')+'"><\/script>')</script>
 <script src="demo.js"></script>
 </body>
 </html>
