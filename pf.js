@@ -20,6 +20,24 @@ let D = {}, P = [], tab = 0;
 const PF = window.PF = {full: null, who, isOwner, me: null, editing: false, demo: null, onDraw: null};
 const demoOf = d => PF.demo || (d.demo && safeUrl(d.demo.url) ? d.demo : null);
 
+/* "경력 1년 8개월 · 에이테크솔루션 재직 · 단국대학교 경영학" from the career dates */
+const ym = t => { const m = String(t || '').match(/(\d{4})\s*[.\-/년]\s*(\d{1,2})/); return m ? +m[1] * 12 + (+m[2] - 1) : null; };
+const autoSum = d => {
+  const now = new Date(), nowM = now.getFullYear() * 12 + now.getMonth(); const got = new Set(); let cur = '';
+  arr(d.career).forEach(c => {
+    const parts = String(c.when || '').split(/~|–|—| - /); const a = ym(parts[0]); if (a == null) return;
+    const open = parts.length < 2 || /현재|재직|present|now|current/i.test(parts[1]); const b = open ? nowM : ym(parts[1]);
+    if (b == null || b < a) return; for (let x = a; x < (open ? b + 1 : b); x++) got.add(x); /* a month shared by two jobs counts once */
+    if (open && !cur) cur = c.co || '';
+  });
+  const months = got.size;
+  const out = [];
+  if (months) { const y = Math.floor(months / 12), m = months % 12; out.push(RS.EN ? `${y ? `${y} yr${y > 1 ? 's' : ''} ` : ''}${m ? `${m} mo` : ''}`.trim() + ' experience' : `경력 ${y ? y + '년 ' : ''}${m ? m + '개월' : ''}`.trim()); }
+  if (cur) out.push(RS.EN ? `Now at ${cur}` : `${cur} 재직`);
+  const ed = arr(d.edu).find(r => /학력|education|degree/i.test(r[0] || '')); if (ed && ed[1]) out.push(ed[1]);
+  return out.join(' · ');
+};
+
 const draw = d => {
   D = d; P = arr(d.projects); const ed = PF.editing;
   document.documentElement.lang = RS.lang;
@@ -79,6 +97,12 @@ const draw = d => {
   if (d.phone) { $('#phoneT').textContent = d.phone; $('#phoneCall').href = 'tel:' + d.phone.replace(/[^0-9+]/g, ''); $('#phoneCopy').onclick = () => { RS.copy(d.phone, T('phoneCopied')); ps.close(); }; }
   $('#foot').innerHTML = `© ${new Date().getFullYear()} ${esc(d.name || '')}${d.footer ? ' · ' + esc(d.footer) : ''}${RS.on ? `<a class="mine" href="/login.html#signup">${esc(T('makeMine'))}</a>` : ''}`;
 
+  /* one-line summary for recruiters: total career, current company, school */
+  const sumL = d.summary || autoSum(d); $('#sumLine').textContent = sumL; $('#sumLine').hidden = !sumL;
+  const upd = PF.updated ? new Date(PF.updated) : null;
+  if (upd && !isNaN(upd)) $('#foot').insertAdjacentHTML('afterbegin', `<span class="upd">${esc(T('updated', `${upd.getFullYear()}.${String(upd.getMonth() + 1).padStart(2, '0')}.${String(upd.getDate()).padStart(2, '0')}`))}</span>`);
+  const cb = $('#cbar'); cb.innerHTML = (d.phone ? `<a class="btn" href="tel:${esc(d.phone.replace(/[^0-9+]/g, ''))}">${ic('phone')}<span>${esc(T('call'))}</span></a>` : '') + (d.email ? `<a class="btn pri" href="mailto:${esc(d.email)}">${ic('mail')}<span>${esc(T('mailTo'))}</span></a>` : '');
+  cb.hidden = !(d.phone || d.email) || ed; document.body.classList.toggle('has-cbar', !cb.hidden);
   /* side nav extra links */
   document.querySelectorAll('.nav .xl').forEach(e => e.remove());
   const foot = $('.nav-foot'), add = h => foot.insertAdjacentHTML('beforebegin', h);
@@ -203,6 +227,9 @@ const editBtn = () => {
   if (new URLSearchParams(location.search).get('edit') === '1' && PF.toggleEdit) PF.toggleEdit(true);
 };
 RS.bindLang();
+$('#pdfBtn').addEventListener('click', () => { if (PF.editing && PF.toggleEdit) PF.toggleEdit(false); setTimeout(() => window.print(), 60); });
+addEventListener('beforeprint', () => { document.querySelectorAll('#timeline .fold').forEach(f => { f.dataset.wasHidden = f.hidden ? '1' : ''; f.hidden = false; }); });
+addEventListener('afterprint', () => { document.querySelectorAll('#timeline .fold').forEach(f => { if (f.dataset.wasHidden) f.hidden = true; }); });
 let meP;
 const bindMe = () => RS.bindAccount({onMe: m => { me = m; editBtn(); }});
 
@@ -215,8 +242,8 @@ const start = async () => {
   try { row = await Promise.race([RS.loadResume(who), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 6000))]); }
   catch (e) { failed = true; console.warn(e); }
   try { const {data} = await RS.sb.rpc('public_demo', {u: who}); if (data && data[0] && data[0].url) PF.demo = data[0]; } catch {}
-  if (row && row.doc && (row.doc.ko || row.doc.en)) show(row.doc);
-  else if (fallback) show(JSON.parse(JSON.stringify(fallback)));
+  if (row && row.doc && (row.doc.ko || row.doc.en)) { PF.updated = row.updated_at; show(row.doc); }
+  else if (fallback) { PF.updated = window.PF_DEFAULT_UPDATED || null; show(JSON.parse(JSON.stringify(fallback))); }
   else {
     await meP.catch(() => {});
     if (!failed && me && me.username === who && me.status === 'approved') { show({ko: {}, en: {}}); editBtn(); if (PF.toggleEdit) PF.toggleEdit(true); }

@@ -19,7 +19,7 @@ const TK = {
   home:'홈', career:'경력', featured:'대표 프로젝트', projects:'프로젝트', gPortfolio:'이력서', gSkills:'역량', skills:'기술', gLinks:'바로가기',
   stack:'기술 스택', principles:'일하는 원칙', edu:'학력 · 수상 · 교육', decisions:'기술적 의사결정과 문제 해결', work:'이렇게 일해요', likes:'좋아하는 것', semiSub:'교육 · 팀 · 사이드', contact:'연락',
   closeMenu:'메뉴 닫기', openMenu:'메뉴 열기', lang:'언어', dark:'다크 모드', account:'계정', newWin:'새 창으로 열기', close:'닫기', copyNum:'번호 복사', call:'전화 걸기', cancel:'취소',
-  rep:'대표 프로젝트:', demo:'데모 보기', detail:'자세히', detailMore:'자세히 보기', more: n => `${n}개 더 보기`, fold:'접기', tech:'기술 · 역할', tryDemo:'데모 써보기',
+  rep:'대표 프로젝트:', demo:'데모 보기', detail:'자세히', detailMore:'자세히 보기', more: n => `${n}개 더 보기`, fold:'접기', tech:'기술 · 역할', tryDemo:'데모 써보기', pdf:'PDF로 저장', updated: d => `마지막 수정 ${d}`, call:'전화하기', mailTo:'메일 보내기',
   copied:'복사했어요', darkOn:'다크 모드로 바꿨어요', lightOn:'라이트 모드로 바꿨어요', langOn:'한국어로 바꿨어요',
   phone:'전화', email:'이메일', phoneCopied:'전화번호를 복사했어요', emailCopied:'이메일 주소를 복사했어요', phoneCopyA:'전화번호 복사', emailCopyA:'이메일 복사', photoAlt: n => `${n} 프로필 사진`,
   login:'로그인', signup:'회원가입', myPage:'내 이력서 보기', edit:'이력서 편집', editShort:'편집', manage:'관리 (승인 · 데모)', logout:'로그아웃', loggedOut:'로그아웃했어요',
@@ -31,7 +31,7 @@ const TE = {
   home:'Home', career:'Experience', featured:'Featured project', projects:'Projects', gPortfolio:'Resume', gSkills:'Skills', skills:'Skills', gLinks:'Links',
   stack:'Tech stack', principles:'How I work', edu:'Education · Awards · Training', decisions:'Technical decisions and problem solving', work:'How I work', likes:'What I enjoy', semiSub:'Training · Team · Side', contact:'Contact',
   closeMenu:'Close menu', openMenu:'Open menu', lang:'Language', dark:'Dark mode', account:'Account', newWin:'Open in a new window', close:'Close', copyNum:'Copy number', call:'Call', cancel:'Cancel',
-  rep:'Featured project:', demo:'View demo', detail:'Details', detailMore:'View details', more: n => `Show ${n} more`, fold:'Show less', tech:'Tech · Role', tryDemo:'Try the demo',
+  rep:'Featured project:', demo:'View demo', detail:'Details', detailMore:'View details', more: n => `Show ${n} more`, fold:'Show less', tech:'Tech · Role', tryDemo:'Try the demo', pdf:'Save as PDF', updated: d => `Last updated ${d}`, call:'Call', mailTo:'Email',
   copied:'Copied', darkOn:'Switched to dark mode', lightOn:'Switched to light mode', langOn:'Switched to English',
   phone:'Phone', email:'Email', phoneCopied:'Phone number copied', emailCopied:'Email address copied', phoneCopyA:'Copy phone number', emailCopyA:'Copy email', photoAlt: n => `${n} profile photo`,
   login:'Log in', signup:'Sign up', myPage:'My resume', edit:'Edit resume', editShort:'Edit', manage:'Admin (approvals · demos)', logout:'Log out', loggedOut:'Logged out',
@@ -74,6 +74,7 @@ const S = {
  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
  up:'<path d="m18 15-6-6-6 6"/>',
  down:'<path d="m6 9 6 6 6-6"/>',
+ print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
  img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>'
 };

@@ -22,7 +22,7 @@ const PROJECT = {type: 'obj', fields: [
 const BLOCKS = {
   basic: {title: '기본 정보', at: '#home .hero', has: d => d.name || d.intro || d.photo, fields: [
     {k: 'name', label: '이름', req: true, ph: '홍길동'}, {k: 'mark', label: '아이콘 글자', hint: '비우면 이름 첫 글자', max: 2},
-    {k: 'headline', label: '직무 한 줄', hint: '이름 위', ph: 'Backend Engineer'}, {k: 'title', label: '짧은 직함', hint: '사이드바'},
+    {k: 'headline', label: '직무 한 줄', hint: '이름 위', ph: 'Backend Engineer'}, {k: 'summary', label: '이름 아래 요약 한 줄', hint: '비우면 경력·학력으로 자동 계산', full: true, ph: '경력 2년 · ○○ 재직 · ○○대학교 컴퓨터공학'}, {k: 'title', label: '짧은 직함', hint: '사이드바'},
     {k: 'location', label: '지역', ph: '서울'}, {k: 'photo', label: '프로필 사진', type: 'image', hint: '세로 사진 추천'},
     {k: 'intro', label: '자기소개', type: 'area', full: true, ph: '어떤 개발자인지 두세 문장으로'},
     {k: 'phone', label: '전화번호', hint: '비우면 안 보여요'}, {k: 'email', label: '이메일', hint: '비우면 안 보여요'},
@@ -72,7 +72,7 @@ const save = async (msg = '저장했어요') => {
     await RS.saveResume(PF.me, doc);
     if (terms.length) { try { await RS.sb.rpc('add_terms', {terms: [...new Set(terms)]}); F.addTermsLocal(terms); } catch {} }
   });
-  try { await saving; RS.toast(msg); return true; }
+  try { await saving; PF.updated = new Date().toISOString(); RS.toast(msg); return true; }
   catch (x) { RS.toast('저장하지 못했어요: ' + x.message); saving = Promise.resolve(); return false; }
 };
 

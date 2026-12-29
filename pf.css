@@ -192,3 +192,31 @@ section{scroll-margin-top:70px;padding-bottom:72px}
 #acctBtn.in{color:var(--blue)}
 #editBtn{gap:6px;margin-right:4px}#editBtn .i{width:16px;height:16px}
 @media (max-width:600px){#editBtn span{display:none}#editBtn{padding:6px 8px}}
+/* recruiter summary, last updated, phone contact bar */
+.sum{margin:6px 0 2px;font-size:15px;font-weight:600;color:var(--blue)}
+.foot .upd{display:block;margin-bottom:4px}
+.cbar{display:none}
+@media (max-width:860px){
+ body.has-cbar .cbar:not([hidden]){display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--c);box-shadow:0 -1px 0 var(--l),0 -6px 20px rgba(0,0,0,.06)}
+ .cbar .btn{flex:1;justify-content:center;gap:6px}
+ body.has-cbar .page{padding-bottom:110px}
+ body.has-cbar .toasts,body.has-cbar #toasts{bottom:84px}
+}
+/* PDF / print: one clean column, nothing to click */
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ html,body,.app,.main,.page,#doc,section{background:#fff!important;color:#000}
+ body,.app{display:block!important;width:auto!important;overflow:visible!important;height:auto!important}
+ .main{width:100%!important}
+ .rows,.row,.kpis,.hero{max-width:100%!important;box-sizing:border-box}
+ .nav,.bar,.cbar,.edtools,.edempty,.chipin,.more,.go,.acts,#featActs,#editBtn,.scrim,dialog,.toast,#toasts,.state-box,.mine,#doc .btn{display:none!important}
+ #chips{display:flex!important}
+ .main,.page{max-width:none!important;padding:0!important;margin:0!important}
+ section{break-inside:auto;padding-top:0!important;margin-bottom:18px!important}
+ .row,.kpis>div,.feat{break-inside:avoid;box-shadow:none!important;border:1px solid #ddd!important}
+ .fold{display:block!important}
+ .line,.line *,.tx,.tx *{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ a{color:inherit;text-decoration:none}
+ .me{width:110px;height:146px}
+ .ttl{font-size:28px}
+}
