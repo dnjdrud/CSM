@@ -19,10 +19,10 @@ const TK = {
   home:'홈', career:'경력', featured:'대표 프로젝트', projects:'프로젝트', gPortfolio:'이력서', gSkills:'역량', skills:'기술', gLinks:'바로가기',
   stack:'기술 스택', principles:'일하는 원칙', edu:'학력 · 수상 · 교육', decisions:'기술적 의사결정과 문제 해결', work:'이렇게 일해요', likes:'좋아하는 것', semiSub:'교육 · 팀 · 사이드', contact:'연락',
   closeMenu:'메뉴 닫기', openMenu:'메뉴 열기', lang:'언어', dark:'다크 모드', account:'계정', newWin:'새 창으로 열기', close:'닫기', copyNum:'번호 복사', call:'전화 걸기', cancel:'취소',
-  rep:'대표 프로젝트:', demo:'데모 보기', detail:'자세히', detailMore:'자세히 보기', more: n => `${n}개 더 보기`, fold:'접기', tech:'기술 · 역할', tryDemo:'데모 해 보기',
+  rep:'대표 프로젝트:', demo:'데모 보기', detail:'자세히', detailMore:'자세히 보기', more: n => `${n}개 더 보기`, fold:'접기', tech:'기술 · 역할', tryDemo:'데모 써보기',
   copied:'복사했어요', darkOn:'다크 모드로 바꿨어요', lightOn:'라이트 모드로 바꿨어요', langOn:'한국어로 바꿨어요',
   phone:'전화', email:'이메일', phoneCopied:'전화번호를 복사했어요', emailCopied:'이메일 주소를 복사했어요', phoneCopyA:'전화번호 복사', emailCopyA:'이메일 복사', photoAlt: n => `${n} 프로필 사진`,
-  login:'로그인', signup:'회원가입', myPage:'내 이력서 보기', edit:'이력서 편집', editShort:'편집', manage:'회원 승인', logout:'로그아웃', loggedOut:'로그아웃했어요',
+  login:'로그인', signup:'회원가입', myPage:'내 이력서 보기', edit:'이력서 편집', editShort:'편집', manage:'관리 (승인 · 데모)', logout:'로그아웃', loggedOut:'로그아웃했어요',
   pendingMe:'가입 승인 대기 중', rejectedMe:'가입이 승인되지 않았어요',
   loading:'불러오는 중…', notFound:'이 주소의 이력서를 찾을 수 없어요', notFoundSub:'아이디가 맞는지 확인해 주세요. 가입 승인 전이거나 아직 저장하지 않은 이력서는 보이지 않아요.', toHome:'첫 화면으로',
   makeMine:'나도 이력서 페이지 만들기', emptyMine:'아직 이력서를 저장하지 않았어요', emptyMineSub:'편집 화면에서 내용을 채우고 저장하면 이 주소에 바로 보여요.', title: (n, t) => `${n} 이력서${t ? ' · ' + t : ''}`, resume:'이력서'
@@ -34,7 +34,7 @@ const TE = {
   rep:'Featured project:', demo:'View demo', detail:'Details', detailMore:'View details', more: n => `Show ${n} more`, fold:'Show less', tech:'Tech · Role', tryDemo:'Try the demo',
   copied:'Copied', darkOn:'Switched to dark mode', lightOn:'Switched to light mode', langOn:'Switched to English',
   phone:'Phone', email:'Email', phoneCopied:'Phone number copied', emailCopied:'Email address copied', phoneCopyA:'Copy phone number', emailCopyA:'Copy email', photoAlt: n => `${n} profile photo`,
-  login:'Log in', signup:'Sign up', myPage:'My resume', edit:'Edit resume', editShort:'Edit', manage:'Approve members', logout:'Log out', loggedOut:'Logged out',
+  login:'Log in', signup:'Sign up', myPage:'My resume', edit:'Edit resume', editShort:'Edit', manage:'Admin (approvals · demos)', logout:'Log out', loggedOut:'Logged out',
   pendingMe:'Waiting for approval', rejectedMe:'Sign-up not approved',
   loading:'Loading…', notFound:'No resume at this address', notFoundSub:'Check the ID. Resumes that are not approved or not saved yet are not shown.', toHome:'Go to the first page',
   makeMine:'Make your own resume page', emptyMine:'You have not saved a resume yet', emptyMineSub:'Fill it in on the edit page and save. It shows here right away.', title: (n, t) => `${n} · Resume${t ? ' · ' + t : ''}`, resume:'Resume'
@@ -202,7 +202,7 @@ RS.bindAccount = async (opts = {}) => {
   else {
     const st = me.status === 'approved' ? '' : `<small class="acct-st">${esc(T(me.status === 'rejected' ? 'rejectedMe' : 'pendingMe'))}</small>`;
     menu.innerHTML = `<div class="acct-h"><b>${esc(me.display_name || me.username)}</b><small>@${esc(me.username)}</small>${st}</div>`
-      + (me.status === 'approved' ? item(RS.pageUrl(me.username), 'home', T('myPage')) + item('/edit.html', 'pen', T('edit')) : '')
+      + (me.status === 'approved' ? item(RS.pageUrl(me.username), 'home', T('myPage')) + item(RS.pageUrl(me.username) + '?edit=1', 'pen', T('edit')) : '')
       + (me.is_admin ? item('/manage.html', 'users', T('manage')) : '')
       + `<button type="button" data-logout role="menuitem">${ic('out')}<span>${esc(T('logout'))}</span></button>`;
     btn.classList.add('in');

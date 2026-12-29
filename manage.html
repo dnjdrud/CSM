@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>회원 승인</title>
+<title>관리</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f5f5f7">
 <link rel="icon" href="/assets/favicon.svg">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/rs.css">
 </head>
 <body class="solo">
-<header class="solo-bar"><a class="solo-home" href="/"><span class="mk">R</span><b>회원 승인</b></a><span class="bar-r"><button type="button" class="ib theme" id="theme" aria-label="다크 모드"><i data-ic="moon"></i></button><span class="lang acct" id="acct" hidden><button type="button" class="ib" id="acctBtn" aria-label="계정"><i data-ic="user"></i></button><span class="lang-menu" id="acctMenu" role="menu" hidden></span></span></span></header>
+<header class="solo-bar"><a class="solo-home" href="/"><span class="mk">R</span><b>관리</b></a><span class="bar-r"><button type="button" class="ib theme" id="theme" aria-label="다크 모드"><i data-ic="moon"></i></button><span class="lang acct" id="acct" hidden><button type="button" class="ib" id="acctBtn" aria-label="계정"><i data-ic="user"></i></button><span class="lang-menu" id="acctMenu" role="menu" hidden></span></span></span></header>
 <main class="mg" id="app"><p class="center-msg"><span class="muted">불러오는 중…</span></p></main>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="/config.js"></script>
@@ -24,32 +24,50 @@
 const {esc} = RS, $ = s => document.querySelector(s);
 RS.icons(); RS.bindTheme();
 const ST = {pending: '승인 대기', approved: '승인됨', rejected: '거절됨'};
-let rows = [], filter = 'pending';
+const DST = {pending: '확인 대기', live: '공개 중', rejected: '거절됨', replaced: '이전 데모'};
+let rows = [], demos = [], filter = 'pending', view = 'members';
 const d8 = s => s ? new Date(s).toLocaleString('ko-KR', {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}) : '';
-const draw = () => {
+const mb = n => !n ? '' : n < 1048576 ? Math.max(1, Math.round(n / 1024)) + 'KB' : (n / 1048576).toFixed(1) + 'MB';
+const head = () => `<div class="seg" role="tablist" id="views"><button type="button" data-v="members" class="${view === 'members' ? 'on' : ''}">회원 ${rows.filter(r => r.status === 'pending').length ? `<span class="pill pending">${rows.filter(r => r.status === 'pending').length}</span>` : ''}</button><button type="button" data-v="demos" class="${view === 'demos' ? 'on' : ''}">데모 요청 ${demos.filter(r => r.status === 'pending').length ? `<span class="pill pending">${demos.filter(r => r.status === 'pending').length}</span>` : ''}</button></div>`;
+const drawMembers = () => {
   const cnt = k => rows.filter(r => k === 'all' || r.status === k).length;
   const list = rows.filter(r => filter === 'all' || r.status === filter);
-  $('#app').innerHTML = `<h1>회원 승인</h1><p class="d">가입한 사람은 승인해야 이력서를 쓰고 공개할 수 있어요. 거절하거나 대기로 돌리면 그 사람의 이력서 페이지도 바로 숨겨져요.</p>
+  $('#app').innerHTML = `<h1>관리</h1>${head()}<p class="d">가입한 사람은 승인해야 이력서를 쓰고 공개할 수 있어요. 거절하거나 대기로 돌리면 그 사람의 이력서 페이지도 바로 숨겨져요.</p>
    <div class="seg" role="tablist">${[['pending', '승인 대기'], ['approved', '승인됨'], ['rejected', '거절됨'], ['all', '전체']].map(([k, n]) => `<button type="button" data-f="${k}" class="${filter === k ? 'on' : ''}">${n} ${cnt(k)}</button>`).join('')}</div>
    <div class="rows">${list.length ? list.map(r => `<div class="mrow"><span class="who"><b>${esc(r.display_name || r.username)} <span class="pill ${r.status}">${ST[r.status]}</span>${r.is_admin ? ' <span class="pill">관리자</span>' : ''}</b><small>@${esc(r.username)} · 가입 ${d8(r.created_at)}${r.has_resume ? ` · 이력서 저장 ${d8(r.resume_updated)}` : ' · 이력서 없음'}</small></span>
      <span class="acts">${r.has_resume || r.is_admin ? `<a class="btn sm" href="${esc(RS.pageUrl(r.username))}" target="_blank" rel="noopener">페이지</a>` : ''}${r.is_admin ? '' : (r.status !== 'approved' ? `<button type="button" class="btn sm pri" data-s="approved" data-id="${r.id}">승인</button>` : '') + (r.status !== 'rejected' ? `<button type="button" class="btn sm red" data-s="rejected" data-id="${r.id}">거절</button>` : '') + (r.status !== 'pending' ? `<button type="button" class="btn sm" data-s="pending" data-id="${r.id}">대기로</button>` : '')}</span></div>`).join('') : '<div class="empty">해당하는 회원이 없어요</div>'}</div>`;
 };
-const load = async () => { const {data, error} = await RS.sb.rpc('list_members'); if (error) throw error; rows = data || []; draw(); };
+const drawDemos = () => {
+  $('#app').innerHTML = `<h1>관리</h1>${head()}<p class="d">회원이 올린 데모 파일이에요. 파일을 받아 확인하고 사이트에 올린 뒤 "공개"를 눌러 주소를 넣으면, 그 사람의 대표 프로젝트에 "데모 써보기" 버튼이 생겨요.</p>
+   <div class="rows">${demos.length ? demos.map(r => `<div class="mrow"><span class="who"><b>@${esc(r.username)} <span class="pill ${r.status === 'live' ? 'approved' : r.status === 'pending' ? 'pending' : r.status === 'rejected' ? 'rejected' : ''}">${DST[r.status]}</span></b><small>${esc(r.file_name || '파일 없이 등록')}${r.file_size ? ' · ' + mb(r.file_size) : ''} · ${d8(r.created_at)}${r.demo_url ? ` · <a href="${esc(RS.safeUrl(r.demo_url))}" target="_blank" rel="noopener">${esc(r.demo_url)}</a>` : ''}</small></span>
+     <span class="acts">${r.file_path ? `<button type="button" class="btn sm" data-dl="${esc(r.file_path)}">파일 받기</button>` : ''}${r.status !== 'live' ? `<button type="button" class="btn sm pri" data-live="${r.id}">공개</button>` : ''}${r.status === 'pending' ? `<button type="button" class="btn sm red" data-rej="${r.id}">거절</button>` : ''}</span></div>`).join('') : '<div class="empty">아직 들어온 데모 요청이 없어요</div>'}</div>
+   <h3 class="h" style="margin-top:28px">주소 바로 등록</h3><p class="d">파일 없이 이미 올린 데모 주소를 회원에게 연결해요.</p>
+   <form class="rows" id="addDemo" style="padding:14px;display:grid;grid-template-columns:1fr 2fr 1.4fr auto;gap:8px"><input name="u" placeholder="아이디" required><input name="url" placeholder="데모 주소 (/demos/아이디/ 또는 https://…)" required><input name="t" placeholder="데모 이름"><button class="btn pri sm">등록</button></form>`;
+};
+const draw = () => view === 'members' ? drawMembers() : drawDemos();
+const load = async () => {
+  const {data, error} = await RS.sb.rpc('list_members'); if (error) throw error; rows = data || [];
+  const r2 = await RS.sb.from('demo_requests').select('*').order('created_at', {ascending: false}).limit(200); demos = r2.error ? [] : (r2.data || []);
+  draw();
+};
+const call = async (fn, args, ok) => { const {error} = await RS.sb.rpc(fn, args); if (error) { RS.toast('바꾸지 못했어요: ' + RS.errMsg(error)); return false; } RS.toast(ok); await load(); return true; };
 $('#app').addEventListener('click', async e => {
+  const v = e.target.closest('[data-v]'); if (v) { view = v.dataset.v; draw(); return; }
   const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; draw(); return; }
-  const b = e.target.closest('[data-s]'); if (!b) return;
-  const r = rows.find(x => x.id === b.dataset.id); b.disabled = true;
-  const {error} = await RS.sb.rpc('set_member_status', {uid: b.dataset.id, new_status: b.dataset.s});
-  if (error) { RS.toast('바꾸지 못했어요: ' + RS.errMsg(error)); b.disabled = false; return; }
-  RS.toast(`@${r ? r.username : ''} ${ST[b.dataset.s]}(으)로 바꿨어요`); await load();
+  const b = e.target.closest('[data-s]'); if (b) { const r = rows.find(x => x.id === b.dataset.id); b.disabled = true; await call('set_member_status', {uid: b.dataset.id, new_status: b.dataset.s}, `@${r ? r.username : ''} ${ST[b.dataset.s]}(으)로 바꿨어요`); return; }
+  const dl = e.target.closest('[data-dl]'); if (dl) { const {data, error} = await RS.sb.storage.from('demos').createSignedUrl(dl.dataset.dl, 600, {download: true}); if (error) RS.toast('받지 못했어요: ' + RS.errMsg(error)); else location.href = data.signedUrl; return; }
+  const lv = e.target.closest('[data-live]'); if (lv) { const r = demos.find(x => x.id === lv.dataset.live); const url = prompt('사이트에 올린 데모 주소를 넣어 주세요', r && r.demo_url || `/demos/${r ? r.username : ''}/`); if (!url) return; const t = prompt('데모 이름 (버튼 위 제목)', r && r.demo_title || '') ?? ''; await call('admin_set_demo', {req: lv.dataset.live, new_status: 'live', url, title: t}, '공개했어요'); return; }
+  const rj = e.target.closest('[data-rej]'); if (rj) { if (!confirm('이 데모 요청을 거절할까요?')) return; await call('admin_set_demo', {req: rj.dataset.rej, new_status: 'rejected', url: '', title: ''}, '거절했어요'); }
 });
+$('#app').addEventListener('submit', async e => { if (e.target.id !== 'addDemo') return; e.preventDefault(); const f = e.target.elements; await call('admin_add_demo', {u: f.u.value.trim(), url: f.url.value.trim(), title: f.t.value.trim()}, '등록했어요'); });
 (async () => {
   const msg = (t, s) => { $('#app').innerHTML = `<div class="center-msg"><b>${esc(t)}</b><p>${esc(s)}</p><a class="btn" href="/">첫 화면으로</a></div>`; };
   if (!RS.on) return msg('아직 준비 중이에요', '로그인 서버가 연결되면 여기서 가입을 승인할 수 있어요.');
   const me = await RS.bindAccount();
   if (!me) { location.replace('/login.html'); return; }
   if (!me.is_admin) return msg('관리자만 볼 수 있어요', '이 화면은 관리자 계정으로 로그인해야 열려요.');
-  try { await load(); if (!rows.some(r => r.status === 'pending')) { filter = 'all'; draw(); } } catch (x) { msg('불러오지 못했어요', RS.errMsg(x)); }
+  if (location.hash === '#demos') view = 'demos';
+  try { await load(); if (view === 'members' && !rows.some(r => r.status === 'pending')) { filter = 'all'; draw(); } } catch (x) { msg('불러오지 못했어요', RS.errMsg(x)); }
 })();
 })();
 </script>

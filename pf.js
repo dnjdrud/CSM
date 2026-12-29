@@ -17,9 +17,11 @@ const who = (fromPath || new URLSearchParams(location.search).get('u') || RS.cfg
 const isOwner = who === String(RS.cfg.owner || '').toLowerCase();
 
 let D = {}, P = [], tab = 0;
+const PF = window.PF = {full: null, who, isOwner, me: null, editing: false, demo: null, onDraw: null};
+const demoOf = d => PF.demo || (d.demo && safeUrl(d.demo.url) ? d.demo : null);
 
 const draw = d => {
-  D = d; P = arr(d.projects);
+  D = d; P = arr(d.projects); const ed = PF.editing;
   document.documentElement.lang = RS.lang;
   document.title = T('title', d.name || who, d.title || d.headline || '');
   /* plain fields */
@@ -35,7 +37,7 @@ const draw = d => {
   set('principles', arr(d.principles).map((p, i) => `<div class="row"><span class="lab n">${String(i + 1).padStart(2, '0')}</span><span class="tx line"><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span></div>`).join(''));
 
   /* career */
-  const demo = d.demo && safeUrl(d.demo.url) ? d.demo : null;
+  const demo = demoOf(d);
   set('timeline', arr(d.career).map((c, n) => {
     const items = arr(c.items), cut = n ? 3 : 4, head = items.slice(0, cut), rest = items.slice(cut);
     const rp = c.rep ? `<span class="rep"><span>${esc(T('rep'))} <b>${esc(c.rep)}</b></span>${c.repDemo && demo ? `<button type="button" class="btn sm pri" data-demo>${esc(T('demo'))}</button>` : ''}${c.repProject != null && c.repProject !== '' && P[c.repProject] ? `<button type="button" class="btn sm" data-p="${+c.repProject}">${esc(T('detail'))}</button>` : ''}</span>` : '';
@@ -46,11 +48,11 @@ const draw = d => {
 
   /* featured */
   const f = d.featured || {};
-  const fp = f.project != null && f.project !== '' && P[f.project] ? +f.project : null;
+  const hasDetail = !!(f.detail && RSForm.sanitize(f.detail));
   $('#featTitle').innerHTML = esc(f.title || '').replace(/\n/g, '<br>');
-  const fi = safeUrl(f.img); $('#featShot').hidden = !fi; if (fi) { $('#featImg').src = fi; $('#featImg').alt = f.title || ''; }
-  $('#featShot').onclick = e => { e.preventDefault(); if (f.demo && demo) openDemo(); else if (fp != null) open(fp); };
-  set('featActs', (f.demo && demo ? `<button type="button" class="btn pri" data-demo>${esc(T('tryDemo'))}</button>` : '') + (fp != null ? `<button type="button" class="btn" data-p="${fp}">${esc(T('detailMore'))}</button>` : ''));
+  const fi = safeUrl((arr(f.images)[0]) || f.img); $('#featShot').hidden = !fi; if (fi) { $('#featImg').src = fi; $('#featImg').alt = f.title || ''; }
+  $('#featShot').onclick = e => { e.preventDefault(); if (PF.editing) return; if (demo) openDemo(); else if (hasDetail) openFeat(); };
+  set('featActs', (demo ? `<button type="button" class="btn pri" data-demo>${esc(T('tryDemo'))}</button>` : '') + (hasDetail ? `<button type="button" class="btn" data-feat>${esc(T('detailMore'))}</button>` : ''));
   $('#featured .feat').classList.toggle('noimg', !fi);
 
   /* projects */
@@ -89,12 +91,17 @@ const draw = d => {
   const has = {stack: arr(d.stack).length, principles: arr(d.principles).length, edu: arr(d.edu).length, decisions: arr(d.decisions).length, work: arr(d.work).length, likes: arr(d.likes).length,
     contact: d.phone || d.email || gh, 'g:featured': P.some(p => (p.g || 'featured') === 'featured'), 'g:additional': P.some(p => p.g === 'additional'), 'g:semi': P.some(p => p.g === 'semi')};
   document.querySelectorAll('[data-need]').forEach(e => { e.hidden = !has[e.dataset.need]; });
-  const secOn = {home: true, career: arr(d.career).length || has.edu, featured: !!f.title, projects: has['g:featured'] || has['g:additional'],
+  if (ed) Object.keys(has).forEach(k => { has[k] = true; });
+  const secOn = ed ? {home: true, career: true, featured: true, projects: true, focus: true, skills: true, me: true} : {home: true, career: arr(d.career).length || has.edu, featured: !!f.title, projects: has['g:featured'] || has['g:additional'],
     focus: d.focusIntro || arr(d.focus).length || has.decisions, skills: arr(d.skills).length, me: has.work || has.likes || has['g:semi'] || has.contact};
+  $('#featured .feat').hidden = !f.title;
   Object.entries(secOn).forEach(([id, on]) => { $('#' + id).hidden = !on; const a = document.querySelector(`.nav a[data-sec="${id}"]`); if (a) a.hidden = !on; });
   secs = [...document.querySelectorAll('.page section')].filter(s => !s.hidden);
+  if (!d.name) document.querySelectorAll('.ttl').forEach(e => { if (ed) e.textContent = ''; });
+  if (PF.onDraw) PF.onDraw(d);
   onScroll();
 };
+PF.redraw = () => { box.hidden = true; docEl.hidden = false; draw(RS.pick(PF.full || {}, RS.lang)); };
 
 const drawSkills = () => {
   const sk = arr(D.skills); if (!sk.length) { set('skillTabs', ''); set('skillGrid', ''); return; }
@@ -109,7 +116,7 @@ const dlg = $('#pd');
 const open = i => {
   const p = P[i]; if (!p) return;
   const meta = [p.kind, p.when, p.st].filter(Boolean).join(' · ');
-  const demo = D.demo && safeUrl(D.demo.url);
+  const demo = demoOf(D);
   $('#pdBody').innerHTML = `${meta ? `<p class="kicker">${esc(meta)}</p>` : ''}<h3>${esc(p.name)}</h3>
    ${p.call || p.short ? `<p class="lead">${fmt(p.call || p.short)}</p>` : ''}
    ${arr(p.kpi).length ? `<div class="kv">${p.kpi.map(k => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>` : ''}
@@ -120,6 +127,15 @@ const open = i => {
   dlg.showModal(); dlg.querySelector('.sheet-scroll').scrollTop = 0;
 };
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+const openFeat = () => {
+  const f = D.featured || {}; const imgs = arr(f.images).map(safeUrl).filter(Boolean);
+  $('#pdBody').innerHTML = `${f.kicker ? `<p class="kicker">${esc(f.kicker)}</p>` : ''}<h3>${esc(f.title || '').replace(/\n/g, '<br>')}</h3>
+   ${f.body ? `<p class="lead">${esc(f.body)}</p>` : ''}
+   ${imgs.length ? `<div class="gal">${imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>` : ''}
+   <div class="board">${RSForm.sanitize(f.detail || '')}</div>
+   ${demoOf(D) ? `<div class="acts"><button type="button" class="btn pri" data-demo>${esc(T('tryDemo'))}</button></div>` : ''}`;
+  dlg.showModal(); dlg.querySelector('.sheet-scroll').scrollTop = 0;
+};
 
 /* drag the grab bar down to close a sheet (phones) */
 document.querySelectorAll('.sheet .grab').forEach(g => {
@@ -132,7 +148,7 @@ document.querySelectorAll('.sheet .grab').forEach(g => {
 /* demo: same-site pages open in the big sheet, other sites in a new tab */
 const ds = $('#demoSheet'), df = $('#demoFrame');
 const openDemo = () => {
-  const u = D.demo && safeUrl(D.demo.url); if (!u) return;
+  const dm = demoOf(D); const u = dm && safeUrl(dm.url); if (!u) return;
   if (/^https?:/i.test(u) && new URL(u).origin !== location.origin) { window.open(u, '_blank', 'noopener'); return; }
   if (dlg.open) dlg.close();
   const src = u + (u.includes('?') ? '&' : '?') + 'embed=1';
@@ -146,7 +162,9 @@ document.addEventListener('click', e => {
   if (e.target.closest('#phoneRow')) { ps.showModal(); return; }
   const cp = e.target.closest('[data-copy]'); if (cp) { RS.copy(cp.dataset.copy, cp.dataset.msg); return; }
   if (e.target.closest('[data-close-act]')) { setTimeout(() => ps.close(), 50); }
+  if (PF.editing && e.target.closest('#doc [data-p], #doc [data-demo], #doc [data-feat]') && !e.target.closest('.edtools')) { e.preventDefault(); return; }
   const dm = e.target.closest('[data-demo]'); if (dm) { e.preventDefault(); openDemo(); return; }
+  if (e.target.closest('[data-feat]')) { openFeat(); return; }
   const p = e.target.closest('[data-p]'); if (p) { open(+p.dataset.p); return; }
   const f = e.target.closest('[data-fold]'); if (f) { const box = f.previousElementSibling; box.hidden = !box.hidden; f.textContent = box.hidden ? f.dataset.t2 : T('fold'); return; }
   const tb = e.target.closest('[data-tab]'); if (tb) { tab = +tb.dataset.tab; drawSkills(); return; }
@@ -174,30 +192,39 @@ const state = (title, sub, link) => {
   box.innerHTML = `<b>${esc(title)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}${link ? `<a class="btn" href="/">${esc(T('toHome'))}</a>` : ''}`;
   document.title = title;
 };
-const show = doc => { box.hidden = true; docEl.hidden = false; draw(RS.pick(doc, RS.lang)); };
+const show = doc => { PF.full = doc; PF.redraw(); };
 
 let me = null;
 const editBtn = () => {
-  if (!me || me.status !== 'approved' || me.username !== who || document.getElementById('editBtn')) return;
-  $('.bar-r').insertAdjacentHTML('afterbegin', `<a class="btn sm" id="editBtn" href="/edit.html">${ic('pen')}<span>${esc(T('editShort'))}</span></a>`);
+  if (!me || me.status !== 'approved' || me.username !== who || document.getElementById('editBtn') || !PF.full) return;
+  PF.me = me;
+  $('.bar-r').insertAdjacentHTML('afterbegin', `<button type="button" class="btn sm" id="editBtn">${ic('pen')}<span>${esc(T('editShort'))}</span></button>`);
+  $('#editBtn').addEventListener('click', () => PF.toggleEdit && PF.toggleEdit());
+  if (new URLSearchParams(location.search).get('edit') === '1' && PF.toggleEdit) PF.toggleEdit(true);
 };
 RS.bindLang();
-const meP = RS.bindAccount({onMe: m => { me = m; editBtn(); }});
+let meP;
+const bindMe = () => RS.bindAccount({onMe: m => { me = m; editBtn(); }});
 
-(async () => {
+const start = async () => {
+  meP = bindMe();
   const fallback = isOwner && window.PF_DEFAULT ? window.PF_DEFAULT : null;
   if (!RS.on) { if (fallback) show(fallback); else state(T('notFound'), T('notFoundSub'), true); return; }
   docEl.hidden = true; box.hidden = false; box.innerHTML = `<p class="muted">${esc(T('loading'))}</p>`;
   let row = null, failed = false;
   try { row = await Promise.race([RS.loadResume(who), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 6000))]); }
   catch (e) { failed = true; console.warn(e); }
+  try { const {data} = await RS.sb.rpc('public_demo', {u: who}); if (data && data[0] && data[0].url) PF.demo = data[0]; } catch {}
   if (row && row.doc && (row.doc.ko || row.doc.en)) show(row.doc);
-  else if (fallback) show(fallback);
+  else if (fallback) show(JSON.parse(JSON.stringify(fallback)));
   else {
     await meP.catch(() => {});
-    if (!failed && me && me.username === who && me.status === 'approved') { state(T('emptyMine'), T('emptyMineSub')); box.insertAdjacentHTML('beforeend', `<a class="btn pri" href="/edit.html">${esc(T('edit'))}</a>`); }
+    if (!failed && me && me.username === who && me.status === 'approved') { show({ko: {}, en: {}}); editBtn(); if (PF.toggleEdit) PF.toggleEdit(true); }
     else state(T('notFound'), failed ? RS.errMsg(new Error('Failed to fetch')) : T('notFoundSub'), true);
   }
+  editBtn();
   const y = location.hash && document.getElementById(location.hash.slice(1)); if (y) y.scrollIntoView();
-})();
+};
+/* wait for every script (inline.js adds editing) before the first draw */
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

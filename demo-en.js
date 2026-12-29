@@ -3,6 +3,15 @@
 const q = new URLSearchParams(location.search).get('lang');
 if ((q || localStorage.getItem('pf-lang')) !== 'en') return;
 const D = {
+'← 우원경 이력서':'← Wonkyoung Woo resume',
+'AI 쓰기 안전 · 답변 검증':'Safe AI writes · answer checks',
+'메일 발송, 결재 같은 쓰기는 사용자가 확인 카드를 누른 뒤에만 실행합니다. Agent는 허용된 컬럼만 읽는 읽기 도구로 조회하고, 외부 AI에는 대화를 저장하지 않습니다(store=False). 실패한 작업을 완료라고 답하면 응답을 다시 만들고, 사람별 대화 기억을 둡니다.':'Writes such as sending mail or approvals run only after the user taps a confirm card. The agent reads through read-only tools limited to allowed columns, and conversations are not stored at the external AI (store=False). If an answer claims a failed task succeeded, it is regenerated; each person has their own conversation memory.',
+'한 가지 파랑, Pretendard, 다크 모드, 바텀시트·토스트로 앱과 어드민을 다시 그렸고, 로고 글자로 만든 비서 캐릭터를 직접 디자인했습니다. 시안을 먼저 보여 주고 승인된 것만 반영했습니다. 설치형 앱(PWA)·웹 푸시와 이용안내 25쪽(한국어·영어·태국어)도 만들었습니다.':'I redrew the app and admin with one blue, Pretendard, dark mode, bottom sheets and toasts, and designed assistant characters from the logo letters. Mockups came first and only approved designs shipped. I also built the installable app (PWA), web push and a 25-page user guide (Korean, English, Thai).',
+'그룹웨어 비밀번호 검증 브릿지로 SSO, 2차 인증 로그인, 월마감 운영 리포트 자동화. 서버 정리로 디스크 91% → 48%, DB 14GB → 1.9GB, 컨테이너 34 → 29개.':'SSO through a groupware password bridge, two-factor login and an automated monthly operations report. Server cleanup: disk 91% → 48%, DB 14 GB → 1.9 GB, containers 34 → 29.',
+'비용 · 모델 통제':'Cost · model control',
+'부서·사람별 토큰 사용량을 모으고 한도를 넘으면 막습니다. 어드민에서 AI 모델과 추론 강도를 바꿀 수 있습니다.':'Token usage is collected per team and person and blocked past the limit. Admins can switch the AI model and reasoning level.',
+'파일 생성 · 문서 번역':'File generation · document translation',
+'대화로 Excel·PPT·Word 파일을 만들고, 원본 서식을 그대로 둔 채 문서를 번역합니다.':'Creates Excel, PPT and Word files from a chat, and translates documents while keeping the original layout.',
 '← 우원경 포트폴리오':'← Wonkyoung Woo portfolio','데모':'Demo','설계':'Design','다른 프로젝트':'Other projects',
 '대표 프로젝트 · Enterprise AI · 2026.07 ~ 운영·개선 중':'Featured project · Enterprise AI · 2026.07 – in operation',
 '전사 Generative AI 플랫폼 재설계·고도화':'Redesign of a company-wide Generative AI platform','리드':'Lead',

@@ -117,7 +117,7 @@ fS.addEventListener('submit', async e => {
     const r = await RS.signUp(u, p, n);
     if (!r.session) { try { await RS.signIn(u, p); } catch {} }
     const me = await RS.me();
-    if (me && me.status === 'approved') card(t('adminT'), t('adminS'), `<a class="btn pri" href="/edit.html">${esc(t('toEdit'))}</a><a class="btn" href="${esc(RS.pageUrl(me.username))}">${esc(t('toPage'))}</a>`);
+    if (me && me.status === 'approved') card(t('adminT'), t('adminS'), `<a class="btn pri" href="${esc(RS.pageUrl(me.username))}?edit=1">${esc(t('toEdit'))}</a><a class="btn" href="${esc(RS.pageUrl(me.username))}">${esc(t('toPage'))}</a>`);
     else card(t('sentT'), t('sentS'), `<a class="btn" href="/">${esc(t('home'))}</a>`);
   } catch (x) { err(fS, x.message); }
   finally { busy(fS, false); }
