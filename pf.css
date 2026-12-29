@@ -173,3 +173,22 @@ section{scroll-margin-top:70px;padding-bottom:72px}
 .lang-menu .i{width:18px;height:18px;color:#0068d1;visibility:hidden}
 .lang-menu button.on{font-weight:600}.lang-menu button.on .i{visibility:visible}
 .dk .lang-menu{background:#1c1c1e;box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+/* data-driven page, account, states */
+[hidden]{display:none!important}
+.feat.noimg{grid-template-columns:1fr}
+.state-box{max-width:520px;margin:80px auto;text-align:center;background:var(--c);border-radius:20px;padding:36px 28px}
+.state-box b{display:block;font-size:20px;margin-bottom:8px}.state-box p{margin:0 0 18px;color:var(--m);font-size:15px}
+.muted{color:var(--m)}
+.foot .mine{display:inline-block;margin-left:10px;color:var(--blue);text-decoration:none;font-weight:600}
+.foot .mine:hover{text-decoration:underline}
+.lang-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:15px;color:var(--t);text-decoration:none}
+.lang-menu a:hover{background:var(--hov)}
+.acct .lang-menu{min-width:210px}
+.acct .lang-menu .i,.acct .lang-menu button .i{visibility:visible;color:var(--m);width:18px;height:18px}
+.acct .lang-menu button{justify-content:flex-start;gap:10px}
+.acct-h{padding:8px 12px 10px;border-bottom:1px solid var(--l);margin-bottom:4px}
+.acct-h b{display:block;font-size:15px}.acct-h small{display:block;font-size:12.5px;color:var(--m)}
+.acct-h .acct-st{color:#b26a00;margin-top:2px}
+#acctBtn.in{color:var(--blue)}
+#editBtn{gap:6px;margin-right:4px}#editBtn .i{width:16px;height:16px}
+@media (max-width:600px){#editBtn span{display:none}#editBtn{padding:6px 8px}}

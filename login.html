@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>로그인 · 이력서</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/pf.css">
+<link rel="stylesheet" href="/rs.css">
+</head>
+<body class="solo">
+<header class="solo-bar"><a class="solo-home" href="/"><span class="mk">R</span><b data-l="brand"></b></a><span class="bar-r"><span class="lang"><button type="button" class="ib" id="langBtn" data-ta="lang"><i data-ic="globe"></i></button><span class="lang-menu" id="langMenu" role="menu" hidden><button type="button" data-lang="ko"><span>한국어</span><i data-ic="check"></i></button><button type="button" data-lang="en"><span>English</span><i data-ic="check"></i></button></span></span><button type="button" class="ib theme" id="theme" data-ta="dark"><i data-ic="moon"></i></button></span></header>
+<main class="auth">
+  <div class="card">
+    <div class="seg" role="tablist" id="tabs"><button type="button" data-tab="login" class="on" data-l="login"></button><button type="button" data-tab="signup" data-l="signup"></button></div>
+
+    <form id="fLogin" autocomplete="on" novalidate>
+      <label><span data-l="id"></span><input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label><span data-l="pw"></span><input name="p" type="password" autocomplete="current-password" required></label>
+      <p class="err" hidden></p>
+      <button class="btn pri wide" type="submit" data-l="login"></button>
+    </form>
+
+    <form id="fSignup" autocomplete="on" novalidate hidden>
+      <label><span data-l="id"></span><input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required><small class="hint" id="idHint"></small></label>
+      <label><span data-l="name"></span><input name="n" autocomplete="name" maxlength="40"></label>
+      <label><span data-l="pw"></span><input name="p" type="password" autocomplete="new-password" minlength="8" required><small class="hint" data-l="pwHint"></small></label>
+      <label><span data-l="pw2"></span><input name="p2" type="password" autocomplete="new-password" required></label>
+      <p class="err" hidden></p>
+      <button class="btn pri wide" type="submit" data-l="signupGo"></button>
+      <p class="fine" data-l="signupNote"></p>
+    </form>
+
+    <div id="done" hidden></div>
+    <p class="fine" id="off" hidden data-l="off"></p>
+  </div>
+</main>
+<script src="/config.js"></script>
+<script src="/vendor/supabase.min.js"></script>
+<script src="/rs.js"></script>
+<script>
+(() => {
+'use strict';
+const L = {
+  ko: {brand:'이력서', login:'로그인', signup:'회원가입', id:'아이디', pw:'비밀번호', pw2:'비밀번호 확인', name:'이름', signupGo:'가입 신청',
+    pwHint:'8자 이상', idRule:'영문 소문자, 숫자, _ 로 3~20자', addr: a => `내 이력서 주소: ${a}`, idTaken:'이미 쓰고 있거나 쓸 수 없는 아이디예요', idOk:'쓸 수 있는 아이디예요',
+    signupNote:'가입하면 관리자가 승인한 뒤부터 이력서를 쓰고 공개할 수 있어요.', off:'아직 로그인 서버가 연결되지 않았어요. 잠시 후 다시 와 주세요.',
+    needId:'아이디를 입력해 주세요', needPw:'비밀번호를 입력해 주세요', pwShort:'비밀번호는 8자 이상이어야 해요', pwDiff:'비밀번호가 서로 달라요', badId:'아이디는 영문 소문자, 숫자, _ 로 3~20자예요',
+    sentT:'가입 신청을 보냈어요', sentS:'관리자가 승인하면 이력서를 쓸 수 있어요. 승인 후 같은 아이디로 로그인해 주세요.',
+    adminT:'관리자 계정이 만들어졌어요', adminS:'이제 이력서를 편집하고 회원 가입을 승인할 수 있어요.',
+    pendT:'가입 승인을 기다리고 있어요', pendS:'관리자가 승인하면 이력서를 쓸 수 있어요.', rejT:'가입이 승인되지 않았어요', rejS:'관리자에게 문의해 주세요.',
+    toEdit:'이력서 편집하기', toPage:'내 이력서 보기', logout:'로그아웃', home:'첫 화면으로', wait:'잠시만요…'},
+  en: {brand:'Resume', login:'Log in', signup:'Sign up', id:'ID', pw:'Password', pw2:'Confirm password', name:'Name', signupGo:'Request sign-up',
+    pwHint:'At least 8 characters', idRule:'3–20 lowercase letters, numbers or _', addr: a => `Your resume address: ${a}`, idTaken:'This ID is taken or not allowed', idOk:'This ID is available',
+    signupNote:'After the administrator approves your sign-up, you can write and publish your resume.', off:'The login server is not connected yet. Please come back later.',
+    needId:'Enter your ID', needPw:'Enter your password', pwShort:'The password must be at least 8 characters', pwDiff:'The passwords do not match', badId:'IDs are 3–20 lowercase letters, numbers or _',
+    sentT:'Sign-up requested', sentS:'You can write your resume once the administrator approves it. Then log in with the same ID.',
+    adminT:'Administrator account created', adminS:'You can now edit your resume and approve sign-ups.',
+    pendT:'Waiting for approval', pendS:'You can write your resume once the administrator approves it.', rejT:'Sign-up not approved', rejS:'Please contact the administrator.',
+    toEdit:'Edit my resume', toPage:'View my resume', logout:'Log out', home:'Go to the first page', wait:'One moment…'}
+}[RS.lang];
+const t = (k, ...a) => typeof L[k] === 'function' ? L[k](...a) : L[k];
+document.documentElement.lang = RS.lang; document.title = `${t('login')} · ${t('brand')}`;
+document.querySelectorAll('[data-l]').forEach(e => { e.textContent = t(e.dataset.l); });
+RS.icons(); RS.fill(); RS.bindTheme(); RS.bindLang();
+const $ = s => document.querySelector(s), esc = RS.esc;
+const fL = $('#fLogin'), fS = $('#fSignup'), done = $('#done');
+const tabTo = k => { document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === k)); fL.hidden = k !== 'login'; fS.hidden = k !== 'signup'; done.hidden = true; $('#tabs').hidden = false; (k === 'login' ? fL : fS).querySelector('input').focus(); history.replaceState(null, '', k === 'signup' ? '#signup' : location.pathname); };
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) tabTo(b.dataset.tab); });
+if (location.hash === '#signup') tabTo('signup');
+if (!RS.on) { $('#off').hidden = false; document.querySelectorAll('form button').forEach(b => b.disabled = true); return; }
+
+const err = (f, m) => { const p = f.querySelector('.err'); p.textContent = m || ''; p.hidden = !m; };
+const busy = (f, on) => { const b = f.querySelector('button[type=submit]'); b.disabled = on; if (on) { b.dataset.t = b.textContent; b.textContent = t('wait'); } else if (b.dataset.t) b.textContent = b.dataset.t; };
+const card = (title, sub, acts) => { fL.hidden = fS.hidden = true; $('#tabs').hidden = true; done.hidden = false; done.innerHTML = `<b class="done-t">${esc(title)}</b><p>${esc(sub)}</p><div class="acts col">${acts}</div>`; };
+const after = me => {
+  if (!me) return;
+  if (me.status === 'approved') { location.href = RS.pageUrl(me.username); return; }
+  card(t(me.status === 'rejected' ? 'rejT' : 'pendT'), t(me.status === 'rejected' ? 'rejS' : 'pendS'), `<a class="btn" href="/">${esc(t('home'))}</a><button type="button" class="btn" data-out>${esc(t('logout'))}</button>`);
+};
+done.addEventListener('click', async e => { if (e.target.closest('[data-out]')) { await RS.signOut(); location.reload(); } });
+
+/* already logged in */
+RS.me().then(me => { if (me) after(me); }).catch(() => {});
+
+/* id hint */
+const idIn = fS.elements.u, hint = $('#idHint'); let tm;
+const showHint = () => {
+  const v = idIn.value.trim().toLowerCase(); clearTimeout(tm);
+  if (!v) { hint.textContent = t('idRule'); hint.className = 'hint'; return; }
+  if (!RS.USER_RE.test(v) || RS.RESERVED.includes(v)) { hint.textContent = RS.RESERVED.includes(v) ? t('idTaken') : t('idRule'); hint.className = 'hint bad'; return; }
+  hint.textContent = t('addr', location.host + '/' + v); hint.className = 'hint';
+  tm = setTimeout(async () => { try { const {data} = await RS.sb.rpc('username_available', {u: v}); if (idIn.value.trim().toLowerCase() !== v) return; hint.textContent = data ? `${t('idOk')} · ${t('addr', location.host + '/' + v)}` : t('idTaken'); hint.className = 'hint ' + (data ? 'ok' : 'bad'); } catch {} }, 400);
+};
+idIn.addEventListener('input', () => { const c = idIn.selectionStart; idIn.value = idIn.value.toLowerCase().replace(/\s/g, ''); idIn.setSelectionRange(c, c); showHint(); });
+showHint();
+
+fL.addEventListener('submit', async e => {
+  e.preventDefault(); err(fL);
+  const u = fL.elements.u.value.trim().toLowerCase(), p = fL.elements.p.value;
+  if (!u) return err(fL, t('needId')); if (!p) return err(fL, t('needPw'));
+  busy(fL, true);
+  try { await RS.signIn(u, p); after(await RS.me()); }
+  catch (x) { err(fL, x.message); }
+  finally { busy(fL, false); }
+});
+fS.addEventListener('submit', async e => {
+  e.preventDefault(); err(fS);
+  const u = idIn.value.trim().toLowerCase(), n = fS.elements.n.value.trim(), p = fS.elements.p.value, p2 = fS.elements.p2.value;
+  if (!RS.USER_RE.test(u)) return err(fS, t('badId'));
+  if (p.length < 8) return err(fS, t('pwShort')); if (p !== p2) return err(fS, t('pwDiff'));
+  busy(fS, true);
+  try {
+    const r = await RS.signUp(u, p, n);
+    if (!r.session) { try { await RS.signIn(u, p); } catch {} }
+    const me = await RS.me();
+    if (me && me.status === 'approved') card(t('adminT'), t('adminS'), `<a class="btn pri" href="/edit.html">${esc(t('toEdit'))}</a><a class="btn" href="${esc(RS.pageUrl(me.username))}">${esc(t('toPage'))}</a>`);
+    else card(t('sentT'), t('sentS'), `<a class="btn" href="/">${esc(t('home'))}</a>`);
+  } catch (x) { err(fS, x.message); }
+  finally { busy(fS, false); }
+});
+})();
+</script>
+</body>
+</html>

@@ -3,163 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>우원경 · AI Backend · LLM Application Engineer</title>
-<meta name="description" content="기업의 업무 문제를 AI와 소프트웨어로 해결하는 엔지니어 우원경의 포트폴리오.">
-<meta property="og:title" content="우원경 · AI Backend · LLM Application Engineer">
+<title>우원경 이력서 · AI Backend Engineer</title>
+<meta name="description" content="우원경의 이력서 · 경력과 프로젝트, 기술을 한 페이지에서 볼 수 있습니다.">
+<meta property="og:title" content="우원경 이력서 · AI Backend · LLM Application Engineer">
 <meta property="og:description" content="전사 Generative AI 플랫폼 재설계 리드 · LLM Agent · RAG · AI 품질 평가 · UI/UX">
-<meta property="og:image" content="https://ai-officer-demo.vercel.app/assets/og.png">
+<meta property="og:image" content="https://myresume.vercel.app/assets/og.png">
+<meta property="og:image:alt" content="우원경 이력서">
 <meta name="theme-color" content="#f5f5f7">
-<link rel="icon" href="assets/favicon.svg">
-<meta property="og:image:alt" content="우원경 포트폴리오">
+<link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="pf.css">
+<link rel="stylesheet" href="/pf.css">
 </head>
 <body>
 <div class="shell" id="shell">
   <aside class="nav" id="nav">
     <div class="nav-head">
-      <a class="brand" href="#home"><span class="mk">우</span><span><b>우원경</b><small>AI Backend Engineer</small></span></a>
-      <button type="button" class="ib nav-x" data-close aria-label="메뉴 닫기"><i data-ic="x"></i></button>
+      <a class="brand" href="#home"><span class="mk" data-f="mark"></span><span><b data-f="name"></b><small data-f="title"></small></span></a>
+      <button type="button" class="ib nav-x" data-close data-ta="closeMenu"><i data-ic="x"></i></button>
     </div>
-    <div class="quick"><button type="button" data-copy="010-8515-6319" data-msg="전화번호를 복사했어요" aria-label="전화번호 복사" title="전화번호 복사"><i data-ic="phone"></i></button><button type="button" data-copy="dndnjsrud123@gmail.com" data-msg="이메일 주소를 복사했어요" aria-label="이메일 복사" title="이메일 복사"><i data-ic="mail"></i></button><a href="https://github.com/dnjdrud/" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i data-ic="git"></i></a></div>
-    <p class="grp">포트폴리오</p>
-    <a href="#home" data-sec="home"><i data-ic="home"></i>홈</a>
-    <a href="#career" data-sec="career"><i data-ic="brief"></i>경력</a>
-    <a href="#featured" data-sec="featured"><i data-ic="star"></i>대표 프로젝트</a>
-    <a href="#projects" data-sec="projects"><i data-ic="folder"></i>프로젝트</a>
-    <p class="grp">역량</p>
+    <div class="quick" id="quick"></div>
+    <p class="grp" data-t="gPortfolio"></p>
+    <a href="#home" data-sec="home"><i data-ic="home"></i><span data-t="home"></span></a>
+    <a href="#career" data-sec="career"><i data-ic="brief"></i><span data-t="career"></span></a>
+    <a href="#featured" data-sec="featured"><i data-ic="star"></i><span data-t="featured"></span></a>
+    <a href="#projects" data-sec="projects"><i data-ic="folder"></i><span data-t="projects"></span></a>
+    <p class="grp" data-t="gSkills"></p>
     <a href="#focus" data-sec="focus"><i data-ic="target"></i>Engineering Focus</a>
-    <a href="#skills" data-sec="skills"><i data-ic="code"></i>기술</a>
+    <a href="#skills" data-sec="skills"><i data-ic="code"></i><span data-t="skills"></span></a>
     <a href="#me" data-sec="me"><i data-ic="user"></i>About me</a>
-    <p class="grp">바로가기</p>
-    <a href="demo.html" data-demo><i data-ic="play"></i>AI Officer 데모</a>
-    <a href="https://github.com/dnjdrud/" target="_blank" rel="noopener"><i data-ic="git"></i>GitHub</a>
-    <div class="nav-foot"><span class="av">우</span><span><b>우원경</b><small>서울 · 2026</small></span></div>
+    <div id="navLinks"></div>
+    <div class="nav-foot"><span class="av" data-f="mark"></span><span><b data-f="name"></b><small data-f="location"></small></span></div>
   </aside>
   <div class="scrim" data-close></div>
 
   <div class="main">
     <header class="bar">
-      <button type="button" class="ib ham" id="ham" aria-label="메뉴 열기"><i data-ic="menu"></i></button>
-      <span class="bar-title" id="barTitle">홈</span>
+      <button type="button" class="ib ham" id="ham" data-ta="openMenu"><i data-ic="menu"></i></button>
+      <span class="bar-title" id="barTitle"></span>
       <span class="bar-r">
-        <span class="lang"><button type="button" class="ib" id="langBtn" aria-label="언어" title="언어" aria-haspopup="true" aria-expanded="false"><i data-ic="globe"></i></button><span class="lang-menu" id="langMenu" role="menu" hidden><button type="button" role="menuitemradio" data-lang="ko"><span>한국어</span><i data-ic="check"></i></button><button type="button" role="menuitemradio" data-lang="en"><span>English</span><i data-ic="check"></i></button></span></span>
-        <button type="button" class="ib theme" id="theme" aria-label="다크 모드"><i data-ic="moon"></i></button>
+        <span class="lang"><button type="button" class="ib" id="langBtn" data-ta="lang" aria-haspopup="true" aria-expanded="false"><i data-ic="globe"></i></button><span class="lang-menu" id="langMenu" role="menu" hidden><button type="button" role="menuitemradio" data-lang="ko"><span>한국어</span><i data-ic="check"></i></button><button type="button" role="menuitemradio" data-lang="en"><span>English</span><i data-ic="check"></i></button></span></span>
+        <button type="button" class="ib theme" id="theme" data-ta="dark"><i data-ic="moon"></i></button>
+        <span class="lang acct" id="acct" hidden><button type="button" class="ib" id="acctBtn" data-ta="account" aria-haspopup="true" aria-expanded="false"><i data-ic="user"></i></button><span class="lang-menu" id="acctMenu" role="menu" hidden></span></span>
       </span>
     </header>
 
-    <div class="page">
-      <section id="home" data-title="홈">
+    <div class="page" id="page">
+      <div class="state-box" id="stateBox" hidden></div>
+      <div id="doc">
+      <section id="home" data-tt="home">
         <div class="hero">
-          <img class="me" src="assets/me.jpg" alt="우원경 프로필 사진" width="480" height="640">
+          <img class="me" id="photo" alt="" width="480" height="640">
           <div>
-            <p class="role">AI Backend · LLM Application Engineer</p>
-            <h1 class="ttl">우원경</h1>
-            <p class="one">경영지원 실무 경험을 바탕으로 현업 업무를 이해하는 개발자로서, 사용자 경험과 운영 안정성을 함께 책임지는 AI 엔지니어입니다. LLM·RAG 기반 사내 AI 플랫폼을 기획부터 운영까지 직접 맡아 약 550명의 실제 사용자가 매일 쓰는 서비스를 운영하고 있습니다.</p>
+            <p class="role" data-f="headline"></p>
+            <h1 class="ttl" data-f="name"></h1>
+            <p class="one" data-f="intro"></p>
           </div>
         </div>
-        <div class="kpis">
-          <div><b>약 550명</b><span>매일 쓰는 전사 AI 플랫폼 리드</span></div>
-          <div><b>80/80</b><span>직원 관점 AI 품질 평가, 문항별 최종</span></div>
-          <div><b>32.5초 → 1.3초</b><span>구매마감 검증 조회</span></div>
-          <div><b>91% → 48%</b><span>운영 서버 디스크 정리</span></div>
-        </div>
-        <h2 class="h">기술 스택</h2>
-        <div class="chips">
-          <span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>OpenAI API</span><span>RAG</span><span>Milvus</span><span>VLM 문서 파싱</span><span>Langfuse</span><span>faster-whisper</span><span>Celery</span><span>Redis</span><span>SQLAlchemy</span><span>Alembic</span><span>PostgreSQL</span><span>Oracle</span><span>MSSQL</span><span>React</span><span>TypeScript</span><span>PWA · 웹 푸시</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>pytest</span><span>Playwright</span>
-        </div>
-        <h2 class="h">일하는 원칙</h2>
-        <div class="rows">
-          <div class="row"><span class="lab n">01</span><span class="tx line"><b>판단은 규칙, 설명은 LLM</b><small>금액 계산과 업무 규칙은 Rule Engine, 설명과 초안은 LLM</small></span></div>
-          <div class="row"><span class="lab n">02</span><span class="tx line"><b>검증을 통과한 것만 운영으로</b><small>확인 전 기능은 "개발 완료, 테스트 전"으로 구분</small></span></div>
-          <div class="row"><span class="lab n">03</span><span class="tx line"><b>구조는 반드시 문서로</b><small>신규 구축 · 기존 개선 · 설계·검증 참여 범위를 나눠 기록</small></span></div>
-        </div>
+        <div class="kpis" id="kpis"></div>
+        <h2 class="h" data-t="stack" data-need="stack"></h2>
+        <div class="chips" id="chips"></div>
+        <h2 class="h" data-t="principles" data-need="principles"></h2>
+        <div class="rows" id="principles"></div>
       </section>
 
-      <section id="career" data-title="경력">
-        <h2 class="h big">경력</h2>
+      <section id="career" data-tt="career">
+        <h2 class="h big" data-t="career"></h2>
         <div class="rows" id="timeline"></div>
-        <h2 class="h">학력 · 수상 · 교육</h2>
-        <div class="rows">
-          <div class="row"><span class="lab">학력</span><span class="tx line"><b>단국대학교 경영학</b><small>2016.03 – 2023.02</small></span></div>
-          <div class="row"><span class="lab">수상</span><span class="tx line"><b>한국IT여성기업인협회장상</b><small>2025.09</small></span></div>
-          <div class="row"><span class="lab">교육</span><span class="tx line"><b>과학기술정보통신부 주관 메타버스 아카데미</b><small>백엔드 과정 수료 · 2025.03 – 2025.08</small></span></div>
-        </div>
+        <h2 class="h" data-t="edu" data-need="edu"></h2>
+        <div class="rows" id="edu"></div>
       </section>
 
-      <section id="featured" data-title="대표 프로젝트">
-        <h2 class="h big">대표 프로젝트</h2>
+      <section id="featured" data-tt="featured">
+        <h2 class="h big" data-t="featured"></h2>
         <div class="feat">
-          <a class="shot" href="demo.html" data-demo><img src="assets/shots/pc_home.webp" alt="AI Officer 사용자 앱 홈 예시화면" loading="lazy"></a>
+          <a class="shot" id="featShot" href="#"><img id="featImg" alt="" loading="lazy"></a>
           <div class="feat-tx">
-            <p class="kicker">Enterprise AI · 2026.07 – 운영·개선 중 · 리드</p>
-            <h3>AI Officer<br>전사 Generative AI 플랫폼 재설계·고도화</h3>
-            <p>약 550명이 매일 쓰는 사내 AI 플랫폼(3개 법인 · AI 서비스 7개 · KO/EN/TH)을 재설계했습니다. LangGraph ReAct Agent, VLM·Milvus RAG(권한 필터), 그룹웨어 연동 나만의 AI 비서, Apple 스타일 UI/UX와 비서 캐릭터, 직원 관점 80문항 품질 평가까지 맡았습니다.</p>
-            <div class="acts"><button type="button" class="btn pri" data-demo>데모 해 보기</button><button type="button" class="btn" data-p="0">자세히 보기</button></div>
-            <p class="fine">데모와 화면은 실제 화면 구성을 따른 예시이며, 백엔드 연결 없이 예시 데이터로 동작합니다.</p>
+            <p class="kicker" data-f="featured.kicker"></p>
+            <h3 id="featTitle"></h3>
+            <p data-f="featured.body"></p>
+            <div class="acts" id="featActs"></div>
+            <p class="fine" data-f="featured.fine"></p>
           </div>
         </div>
       </section>
 
-      <section id="projects" data-title="프로젝트">
-        <h2 class="h big">프로젝트</h2>
-        <h3 class="h">핵심 실무</h3>
+      <section id="projects" data-tt="projects">
+        <h2 class="h big" data-t="projects"></h2>
+        <h3 class="h" data-f="groups.featured" data-need="g:featured"></h3>
         <div class="rows link" id="featuredList"></div>
-        <h3 class="h">업무 설계 · 통합 · 보안</h3>
+        <h3 class="h" data-f="groups.additional" data-need="g:additional"></h3>
         <div class="rows link" id="additional"></div>
       </section>
 
-      <section id="focus" data-title="Engineering Focus">
+      <section id="focus" data-tt="Engineering Focus">
         <h2 class="h big">Engineering Focus</h2>
-        <p class="sub">AI 모델 자체의 신규 연구보다 기업 내부 ERP·문서·업무 웹 데이터를 연결해 실제 서비스를 구현하고 검증하는 엔지니어링에 집중합니다.</p>
+        <p class="sub" data-f="focusIntro"></p>
         <div class="rows" id="focusGrid"></div>
-        <h3 class="h">기술적 의사결정과 문제 해결</h3>
+        <h3 class="h" data-t="decisions" data-need="decisions"></h3>
         <div class="rows" id="decisions"></div>
-        <p class="fine">개별 측정 결과를 전체 서비스 평균이나 전사 생산성 개선으로 일반화하지 않으며, 비공개 소스·데이터·보안 문서는 공개하지 않습니다.</p>
+        <p class="fine" data-f="focusNote"></p>
       </section>
 
-      <section id="skills" data-title="기술">
-        <h2 class="h big">기술</h2>
-        <p class="sub">실무에서 직접 쓰거나 기존 시스템의 분석·운영·개선 과정에서 다룬 기술을 역할별로 나눴습니다.</p>
+      <section id="skills" data-tt="skills">
+        <h2 class="h big" data-t="skills"></h2>
+        <p class="sub" data-f="skillsIntro"></p>
         <div class="seg" role="tablist" id="skillTabs"></div>
         <div class="rows" id="skillGrid"></div>
       </section>
 
-      <section id="me" data-title="About me">
+      <section id="me" data-tt="About me">
         <h2 class="h big">About me</h2>
-        <h3 class="h">이렇게 일해요</h3>
-        <div class="rows">
-          <div class="row"><span class="tx">목표 달성도 중요하지만 일의 과정에서 재미를 찾는 편이에요.</span></div>
-          <div class="row"><span class="tx">회사와 세상에 긍정적 영향을 주는 일은 그 자체로 동기부여가 됩니다.</span></div>
-          <div class="row"><span class="tx">문제가 생겨도 그 상황 안에서 일을 진행할 수 있는 방향을 찾습니다.</span></div>
-          <div class="row"><span class="tx">함께 정한 기한은 반드시 지키려고 노력해요.</span></div>
-        </div>
-        <h3 class="h">좋아하는 것</h3>
-        <div class="rows">
-          <div class="row"><span class="lab">여행</span><span class="tx">1년에 1번은 해외여행을 가요.</span></div>
-          <div class="row"><span class="lab">개발</span><span class="tx">개발 자체를 좋아해서 여러 사이드 프로젝트를 기획하고 만들었어요.</span></div>
-          <div class="row"><span class="lab">운동</span><span class="tx">수영과 헬스를 좋아합니다.</span></div>
-          <div class="row"><span class="lab">그 밖에</span><span class="tx">강아지, 글쓰기</span></div>
-        </div>
-        <h3 class="h">세미 프로젝트 <small>교육 · 팀 · 사이드</small></h3>
+        <h3 class="h" data-t="work" data-need="work"></h3>
+        <div class="rows" id="work"></div>
+        <h3 class="h" data-t="likes" data-need="likes"></h3>
+        <div class="rows" id="likes"></div>
+        <h3 class="h" data-need="g:semi"><span data-f="groups.semi"></span> <small data-t="semiSub"></small></h3>
         <div class="rows link" id="semi"></div>
-        <h3 class="h">연락</h3>
-        <div class="rows link">
-          <button type="button" class="row" id="phoneRow"><i data-ic="phone"></i><span class="tx"><b>전화</b><small>010-8515-6319</small></span><i data-ic="right" class="go"></i></button>
-          <a class="row" href="mailto:dndnjsrud123@gmail.com"><i data-ic="mail"></i><span class="tx"><b>이메일</b><small>dndnjsrud123@gmail.com</small></span><i data-ic="right" class="go"></i></a>
-          <a class="row" href="https://github.com/dnjdrud/" target="_blank" rel="noopener"><i data-ic="git"></i><span class="tx"><b>GitHub</b><small>github.com/dnjdrud</small></span><i data-ic="right" class="go"></i></a>
-        </div>
-        <p class="fine foot">© 2026 우원경 · 회사 내부 데이터, 소스 코드, 서버 정보는 공개하지 않습니다.</p>
+        <h3 class="h" data-t="contact" data-need="contact"></h3>
+        <div class="rows link" id="contact"></div>
+        <p class="fine foot" id="foot"></p>
       </section>
+      </div>
     </div>
   </div>
   <div class="toasts" id="toasts" aria-live="polite"></div>
 </div>
 
-<dialog id="demoSheet" class="sheet big"><div class="grab"></div><div class="big-head"><b>AI Officer 데모</b><small>예시 데이터 · 백엔드 연결 없음</small><a class="ib" id="demoNew" href="demo.html" target="_blank" rel="noopener" aria-label="새 창으로 열기" title="새 창으로 열기"><i data-ic="ext"></i></a><form method="dialog"><button class="ib sheet-x2" aria-label="닫기"><i data-ic="x"></i></button></form></div><iframe id="demoFrame" title="AI Officer 데모" loading="lazy"></iframe></dialog>
-<dialog id="pd" class="sheet"><div class="grab"></div><form method="dialog"><button class="ib sheet-x" aria-label="닫기"><i data-ic="x"></i></button></form><div class="sheet-scroll"><div id="pdBody"></div></div></dialog>
-<dialog id="phoneSheet" class="sheet act"><div class="grab"></div><p class="act-t">010-8515-6319</p><div class="act-list"><button type="button" data-copy="010-8515-6319" data-msg="전화번호를 복사했어요" data-close-act><i data-ic="copy"></i>번호 복사</button><a href="tel:01085156319" data-close-act><i data-ic="phone"></i>전화 걸기</a></div><form method="dialog"><button class="act-cancel">취소</button></form></dialog>
-<script src="pf-en.js"></script>
-<script src="pf.js"></script>
+<dialog id="demoSheet" class="sheet big"><div class="grab"></div><div class="big-head"><b id="demoTitle"></b><small id="demoSub"></small><a class="ib" id="demoNew" href="#" target="_blank" rel="noopener" data-ta="newWin"><i data-ic="ext"></i></a><form method="dialog"><button class="ib sheet-x2" data-ta="close"><i data-ic="x"></i></button></form></div><iframe id="demoFrame" title="demo" loading="lazy"></iframe></dialog>
+<dialog id="pd" class="sheet"><div class="grab"></div><form method="dialog"><button class="ib sheet-x" data-ta="close"><i data-ic="x"></i></button></form><div class="sheet-scroll"><div id="pdBody"></div></div></dialog>
+<dialog id="phoneSheet" class="sheet act"><div class="grab"></div><p class="act-t" id="phoneT"></p><div class="act-list"><button type="button" id="phoneCopy" data-close-act><i data-ic="copy"></i><span data-t="copyNum"></span></button><a id="phoneCall" href="#" data-close-act><i data-ic="phone"></i><span data-t="call"></span></a></div><form method="dialog"><button class="act-cancel" data-t="cancel"></button></form></dialog>
+<script src="/config.js"></script>
+<script src="/default-doc.js"></script>
+<script src="/vendor/supabase.min.js"></script>
+<script src="/rs.js"></script>
+<script src="/pf.js"></script>
 </body>
 </html>
