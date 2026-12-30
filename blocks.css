@@ -249,3 +249,5 @@ body.editing .t-image .feat .shot{pointer-events:auto}
 .t-image .feat .shot img{max-height:520px;object-fit:cover;object-position:center top}
 .rows.lab-wide .lab{width:128px}@media (max-width:600px){.rows.lab-wide .lab{width:100%}}
 .pg-cover{width:100%;max-height:340px;object-fit:cover;object-position:center top;border-radius:14px}
+/* photos show whole (guides and screenshots must not be cut) */
+.b-gal img{aspect-ratio:auto!important;height:auto!important;object-fit:contain}.b-gal{align-items:start}

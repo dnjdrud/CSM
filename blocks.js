@@ -125,16 +125,19 @@ const skeleton = lang => {
   ];
 };
 /* a project page in the owner's format: numbers, 내용 묶음 (title + lines), 기술 · 역할, a note */
-const pageSkeleton = lang => { const l = L[lang] || L.ko; return [B('stats', {items: [{v: '', l: ''}, {v: '', l: ''}, {v: '', l: ''}]}), B('heading', {text: lang === 'en' ? 'My part' : '담당 범위', size: 'small'}), B('list', {items: ['']}), B('heading', {text: l.tech, size: 'small', fixed: true}), B('tags', {items: []}), B('callout', {text: '', look: {bg: 'soft'}})]; };
+const pageSkeleton = lang => { const l = L[lang] || L.ko; return [B('stats', {items: [{v: '', l: ''}, {v: '', l: ''}, {v: '', l: ''}]}), B('gallery', {imgs: [], look: {lay: 'c2'}}), B('heading', {text: lang === 'en' ? 'My part' : '담당 범위', size: 'small'}), B('list', {items: ['']}), B('heading', {text: l.tech, size: 'small', fixed: true}), B('tags', {items: []}), B('callout', {text: '', look: {bg: 'soft'}})]; };
 const isV2 = d => !!(d && d.v === 2 && Array.isArray(d.pages));
 const emptyDoc = () => ({v: 2, pages: [{id: 'home', title: '홈', blocks: []}]});
 /* the whole saved document {ko, en} -> both languages as blocks */
+/* every project page has a photo slot right after its numbers (empty = not shown) */
+const fixPages = doc => { arr(doc && doc.pages).forEach(p => { if (p.id === 'home' || arr(p.blocks).some(b => b.t === 'gallery')) return;
+  p.blocks = arr(p.blocks); const at = p.blocks.findIndex(b => b.t === 'stats'); p.blocks.splice(at + 1, 0, B('gallery', {imgs: [], look: {lay: 'c2'}})); }); return doc; };
 const normalize = full => {
   full = full || {};
-  if (isV2(full.ko) || isV2(full.en)) return {ko: isV2(full.ko) ? full.ko : emptyDoc(), en: isV2(full.en) ? full.en : null};
+  if (isV2(full.ko) || isV2(full.en)) return {ko: fixPages(isV2(full.ko) ? full.ko : emptyDoc()), en: isV2(full.en) ? fixPages(full.en) : null};
   const ko = full.ko || {}, en = full.en || {};
   const hasKo = Object.keys(ko).length, hasEn = Object.keys(en).length;
-  return {ko: hasKo ? fromLegacy(ko, 'ko') : emptyDoc(), en: hasEn ? fromLegacy(RS.pick(full, 'en'), 'en') : null};
+  return {ko: fixPages(hasKo ? fromLegacy(ko, 'ko') : emptyDoc()), en: hasEn ? fixPages(fromLegacy(RS.pick(full, 'en'), 'en')) : null};
 };
 
 /* ---------- finding things ---------- */
@@ -256,7 +259,7 @@ const draw = (doc, page, c) => {
       }
       return `<figure class="b-img"><span class="b-imgw"${E && u ? ' data-img="src"' : ''}>${im}</span>${tx(b, 'cap', 'figcaption', '', '설명 (선택)')}</figure>`;
     },
-    gallery: b => `<div class="b-gal ${look(b, 'lay', 'c3')}" data-col="imgs">${arr(b.imgs).map((g, i) => { const u = safeUrl(g.src); return u || E ? `<figure${grip('imgs.' + i)}>${u ? `<img src="${esc(u)}" alt="" loading="lazy" ${E ? `data-img="imgs.${i}.src"` : ''}>` : imgPh(`imgs.${i}.src`, '이미지')}${sub(g, i, 'cap', 'figcaption', '', '설명 (선택)', 'imgs')}${x('imgs.' + i)}</figure>` : ''; }).join('')}${E ? `<button type="button" class="ed-add card" data-addimg="imgs">${ic('img')}<span>이미지 추가</span></button>` : ''}</div>`,
+    gallery: b => `<div class="b-gal ${arr(b.imgs).length === 3 ? 'c3' : look(b, 'lay', 'c3')}" data-col="imgs">${arr(b.imgs).map((g, i) => { const u = safeUrl(g.src); return u || E ? `<figure${grip('imgs.' + i)}>${u ? `<img src="${esc(u)}" alt="" loading="lazy" ${E ? `data-img="imgs.${i}.src"` : ''}>` : imgPh(`imgs.${i}.src`, '이미지')}${sub(g, i, 'cap', 'figcaption', '', '설명 (선택)', 'imgs')}${x('imgs.' + i)}</figure>` : ''; }).join('')}${E ? `<button type="button" class="ed-add card" data-addimg="imgs">${ic('img')}<span>이미지 추가</span></button>` : ''}</div>`,
     link: b => {
       const st = look(b, 'style', b.style || 'button'); const u = b.useDemo ? demoUrl() : safeUrl(b.url);
       if (!u && !E) return '';
