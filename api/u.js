@@ -24,7 +24,13 @@ module.exports = async (req, res) => {
     if (/^[a-z0-9_]{3,20}$/.test(id) && url && key) {
       const r = await fetch(`${url}/rest/v1/resumes?select=doc,updated_at&username=eq.${id}&limit=1`, {headers: {apikey: key, Authorization: `Bearer ${key}`}, signal: AbortSignal.timeout(2500)});
       const rows = r.ok ? await r.json() : [];
-      const doc = rows[0] && rows[0].doc && (rows[0].doc.ko || rows[0].doc.en);
+      let doc = rows[0] && rows[0].doc && (rows[0].doc.ko || rows[0].doc.en);
+      /* block pages: take name, role, intro and photo from the first 사진+소개 or 표지 block */
+      if (doc && doc.v === 2 && Array.isArray(doc.pages)) {
+        const bl = doc.pages.flatMap(pg => Array.isArray(pg.blocks) ? pg.blocks : []);
+        const pr = bl.find(x => x.t === 'profile') || {}, cv = bl.find(x => x.t === 'cover') || {};
+        doc = {name: pr.name || cv.title || '', headline: pr.kicker || cv.kicker || '', title: pr.title || '', intro: pr.intro || cv.text || '', photo: pr.photo || ''};
+      }
       if (doc && doc.name) {
         const role = doc.headline || doc.title || '';
         const title = `${doc.name} 이력서${role ? ' · ' + role : ''}`;

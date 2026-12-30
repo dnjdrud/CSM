@@ -13,6 +13,8 @@ let ctx = {me: null, projects: () => [], onDirty: () => {}};
 F.setContext = c => { ctx = {...ctx, ...c}; };
 const dirty = () => ctx.onDirty();
 const autoGrow = t => { t.style.height = 'auto'; t.style.height = Math.min(640, t.scrollHeight + 2) + 'px'; };
+/* append that skips empty parts (Element.append(null) would print "null") */
+const ap = (el, ...kids) => { el.append(...kids.filter(k => k != null && k !== false)); return el; };
 const lb = spec => spec.label ? h('span', {class: 'lb'}, spec.label, spec.req ? h('em', {class: 'req'}, '필수') : null, spec.hint ? h('small', {}, spec.hint) : null) : null;
 
 /* ---------- safe rich text (board style) ---------- */
@@ -50,6 +52,7 @@ const pickImage = (onPick, max = 1600) => {
   document.body.append(f); f.click();
 };
 
+F.pickImage = pickImage;
 /* ---------- tech-stack chips with shared suggestions ---------- */
 let termCache = null;
 const loadTerms = async () => {
@@ -100,7 +103,7 @@ F.chips = (get, set, opts = {}) => {
   });
   inp.addEventListener('blur', () => setTimeout(hide, 120));
   wrap.addEventListener('click', e => { if (e.target === wrap || e.target === list) inp.focus(); });
-  wrap.append(list, inp, dd); draw();
+  ap(wrap, list, inp, dd); draw();
   return wrap;
 };
 
@@ -159,33 +162,33 @@ const projOptions = sel => {
 F.build = function build(spec, get, set) {
   const t = spec.type || 'text';
   const wrap = h('div', {class: 'f' + (spec.full ? ' full' : '') + (t === 'bool' ? ' chk' : '')});
-  if (t === 'text') wrap.append(lb(spec), h('input', {value: get() ?? '', placeholder: spec.ph || '', maxlength: spec.max || null, oninput: e => { set(e.target.value); dirty(); }}));
+  if (t === 'text') ap(wrap, lb(spec), h('input', {value: get() ?? '', placeholder: spec.ph || '', maxlength: spec.max || null, oninput: e => { set(e.target.value); dirty(); }}));
   else if (t === 'area' || t === 'lines') {
     const a = h('textarea', {rows: spec.rows || 3, placeholder: spec.ph || '', oninput: e => { set(t === 'lines' ? e.target.value.split('\n') : e.target.value); autoGrow(e.target); dirty(); }});
-    a.value = t === 'lines' ? (Array.isArray(get()) ? get() : []).join('\n') : (get() ?? ''); wrap.append(lb(spec), a); requestAnimationFrame(() => autoGrow(a));
-  } else if (t === 'chips') wrap.append(lb(spec), F.chips(get, set, {ph: spec.ph, label: spec.label}));
-  else if (t === 'rich') wrap.append(lb(spec), F.rich(get, set));
-  else if (t === 'images') wrap.append(lb(spec), F.images(get, set));
+    a.value = t === 'lines' ? (Array.isArray(get()) ? get() : []).join('\n') : (get() ?? ''); ap(wrap, lb(spec), a); requestAnimationFrame(() => autoGrow(a));
+  } else if (t === 'chips') ap(wrap, lb(spec), F.chips(get, set, {ph: spec.ph, label: spec.label}));
+  else if (t === 'rich') ap(wrap, lb(spec), F.rich(get, set));
+  else if (t === 'images') ap(wrap, lb(spec), F.images(get, set));
   else if (t === 'bool') { const c = h('input', {type: 'checkbox', onchange: e => { set(e.target.checked); dirty(); }}); c.checked = !!get(); return h('label', {class: 'f chk' + (spec.full ? ' full' : '')}, c, h('span', {class: 'lb'}, spec.label)); }
-  else if (t === 'select') { const s = h('select', {onchange: e => { set(e.target.value); dirty(); }}, spec.options.map(([v, n]) => h('option', {value: v}, n))); s.value = get() || spec.options[0][0]; if (!get()) set(s.value); wrap.append(lb(spec), s); }
-  else if (t === 'proj') { const s = h('select', {onfocus: e => projOptions(e.target), onchange: e => { set(e.target.value === '' ? null : +e.target.value); dirty(); }}); s.append(h('option', {value: ''}, '없음')); const v = get(); projOptions(s); s.value = v == null || v === '' ? '' : String(v); wrap.append(lb(spec), s); }
+  else if (t === 'select') { const s = h('select', {onchange: e => { set(e.target.value); dirty(); }}, spec.options.map(([v, n]) => h('option', {value: v}, n))); s.value = get() || spec.options[0][0]; if (!get()) set(s.value); ap(wrap, lb(spec), s); }
+  else if (t === 'proj') { const s = h('select', {onfocus: e => projOptions(e.target), onchange: e => { set(e.target.value === '' ? null : +e.target.value); dirty(); }}); s.append(h('option', {value: ''}, '없음')); const v = get(); projOptions(s); s.value = v == null || v === '' ? '' : String(v); ap(wrap, lb(spec), s); }
   else if (t === 'image') {
     const img = h('img', {alt: '', class: spec.wide ? 'wide' : null});
     const show = () => { const s = RS.safeUrl(get()); img.style.visibility = s ? 'visible' : 'hidden'; if (s) img.src = s; };
     const up = h('button', {type: 'button', class: 'btn sm', onclick: () => pickImage(url => { set(url); show(); dirty(); }, spec.wide ? 1600 : 900)}, '사진 올리기');
     const rm = h('button', {type: 'button', class: 'btn sm', onclick: () => { set(''); show(); dirty(); }}, '지우기');
-    wrap.append(lb(spec), h('div', {class: 'ph'}, img, h('div', {class: 'col'}, h('div', {class: 'row2'}, up, rm)))); show();
+    ap(wrap, lb(spec), h('div', {class: 'ph'}, img, h('div', {class: 'col'}, h('div', {class: 'row2'}, up, rm)))); show();
   } else if (t === 'obj') {
     const o = () => { let v = get(); if (!v || typeof v !== 'object' || Array.isArray(v)) { v = {}; set(v); } return v; };
     const g = h('div', {class: 'grid2'});
     spec.fields.forEach(fs => g.append(build(fs, () => o()[fs.k], v => { o()[fs.k] = v; })));
-    if (spec.label) wrap.append(lb(spec)); wrap.append(g);
+    if (spec.label) ap(wrap, lb(spec)); ap(wrap, g);
   } else if (t === 'tuple') {
     const o = () => { let v = get(); if (!Array.isArray(v)) { v = []; set(v); } return v; };
     const g = h('div', {class: 'cells', style: spec.cols.length > 1 && spec.cols.every(c => !c.type) ? `grid-template-columns:repeat(${spec.cols.length},minmax(0,1fr))` : null});
     spec.cols.forEach((c, i) => { const cs = c.type ? c : {...c, ph: c.ph ? `${c.label} · 예) ${c.ph}` : c.label, label: null}; g.append(build(cs, () => o()[i], v => { o()[i] = v; })); });
     return g;
-  } else if (t === 'list') wrap.append(lb(spec), list(spec, get, set));
+  } else if (t === 'list') ap(wrap, lb(spec), list(spec, get, set));
   return wrap;
 };
 function list(spec, get, set) {
